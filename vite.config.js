@@ -8,7 +8,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: 'index.html',
-                project: 'project.html',
+                project: 'project/index.html',
             },
         },
     }
