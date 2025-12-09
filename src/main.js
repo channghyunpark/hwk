@@ -53,12 +53,12 @@ const content = {
         title: 'Affective Design',
         desc: 'Emotional, Expressive, Aesthetic, Experimental, Artistic',
         projects: [
-          { title: 'ARTIFIT', tags: ['Interaction', 'Working Prototype'] },
-          { title: 'Lamp Scale', tags: ['Interaction', 'Working Prototype'] },
+          { title: 'ARTIFIT', tags: ['Interaction', 'Working Prototype'], image: '/artifit.png' },
+          { title: 'Lamp Scale', tags: ['Interaction', 'Working Prototype'], image: '/lampscale.png' },
           { title: 'Time', tags: ['Interaction', 'Working Prototype'] },
           { title: 'Multi-grid Typing Tool', tags: ['Interaction', 'Web'], link: '/project/?id=letters' },
           { title: 'DSLR Camera Trophy', tags: ['Concept'], image: '/dslr_trophy.png' },
-          { title: 'Axil', tags: ['Product', 'Concept'] },
+          { title: 'Axil', tags: ['Product', 'Concept'], image: '/axil.png' },
           { title: 'Flura', tags: ['Product', 'Concept'] },
           { title: 'Interactive Space', tags: ['Interactive Artwork', 'Working Prototype', 'Artwork'] }
         ]
@@ -127,12 +127,12 @@ const content = {
         title: '감성 디자인',
         desc: '감성적, 표현적, 심미적, 실험적, 예술적',
         projects: [
-          { title: 'ARTIFIT', tags: ['인터랙션', '워킹 프로토타입'] },
-          { title: 'Lamp Scale', tags: ['인터랙션', '워킹 프로토타입'] },
+          { title: 'ARTIFIT', tags: ['인터랙션', '워킹 프로토타입'], image: '/artifit.png' },
+          { title: 'Lamp Scale', tags: ['인터랙션', '워킹 프로토타입'], image: '/lampscale.png' },
           { title: 'Time', tags: ['Interaction', 'Working Prototype'] },
           { title: 'Multi-grid Typing Tool', tags: ['Interaction', '웹'], link: '/project/?id=letters' },
           { title: 'DSLR 카메라 트로피', tags: ['컨셉'], image: '/dslr_trophy.png' },
-          { title: 'Axil', tags: ['제품', '컨셉'] },
+          { title: 'Axil', tags: ['제품', '컨셉'], image: '/axil.png' },
           { title: 'Flura', tags: ['제품', '컨셉'] },
           { title: '인터랙티브 스페이스', tags: ['인터랙티브 아트워크', '워킹 프로토타입', '아트워크'] }
         ]
