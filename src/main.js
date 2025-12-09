@@ -45,8 +45,7 @@ const content = {
           { title: 'Mobility', tags: ['Product Design', 'Concept'] },
           { title: 'Finance UX', tags: ['User Research', 'iF Target'] },
           { title: 'RoF System', tags: ['User Research', 'CHI Target', 'AI Agent', 'CIDR'] },
-          { title: 'UAM', tags: ['User Interface'] },
-          { title: 'HANEUL', tags: ['User Interface'] }
+
         ]
       },
       affective: {
@@ -119,8 +118,7 @@ const content = {
           { title: '모빌리티', tags: ['제품 디자인', '컨셉'] },
           { title: '금융 UX', tags: ['사용자 리서치', 'iF 타겟'] },
           { title: 'RoF 시스템', tags: ['사용자 리서치', 'CHI 타겟', 'AI 에이전트', 'CIDR'] },
-          { title: 'UAM', tags: ['사용자 인터페이스'] },
-          { title: 'HANEUL', tags: ['사용자 인터페이스'] }
+
         ]
       },
       affective: {
