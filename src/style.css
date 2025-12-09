@@ -1,0 +1,702 @@
+:root {
+  /* Colors - Premium Dark Theme */
+  --bg-color: #000000;
+  /* Black to match new Three.js background */
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --text-color: #e6f1ff;
+  --secondary-text: #8892b0;
+  --accent-color: #64ffda;
+  --border-color: rgba(255, 255, 255, 0.1);
+
+  /* Typography */
+  --font-family: 'Plus Jakarta Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 3rem;
+
+  /* Spacing */
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 4rem;
+
+  /* Shapes */
+  --border-radius: 8px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* ... (rest of file) ... */
+
+.profile-image-container {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--border-radius);
+  /* Updated to 8px */
+  overflow: hidden;
+  margin-bottom: var(--spacing-lg);
+  border: none;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ... */
+
+.card {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: var(--border-radius);
+  /* Updated */
+  transition: opacity var(--transition-fast);
+}
+
+/* ... */
+
+.project-embed-container {
+  width: 100%;
+  max-width: 1600px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: #111;
+  border-radius: var(--border-radius);
+  /* Updated */
+  overflow: hidden;
+  margin-bottom: var(--spacing-xl);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ... */
+
+.thumbnail-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #27272a;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--spacing-md);
+  border-radius: var(--border-radius);
+  /* Added rounding to thumbnails */
+}
+
+/* ... */
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.2em 0.5em;
+  /* Added padding for pill shape if desired, or keep minimal */
+  background: rgba(255, 255, 255, 0.05);
+  /* Added slight background for tag */
+  color: var(--secondary-text);
+  border: 1px solid var(--border-color);
+  /* Added border */
+  border-radius: var(--border-radius);
+  /* Updated */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.tag:not(:last-child)::after {
+  content: '';
+  /* Removed separator since we have bubbles now */
+  margin-left: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--spacing-sm);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: transparent;
+  /* Changed from var(--bg-color) to allow canvas to show */
+  color: var(--text-color);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  background-color: #000000;
+  scroll-snap-type: y mandatory;
+  /* Enable vertical scroll snap */
+  scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+/* ... */
+
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.section {
+  padding: var(--spacing-xl) 0;
+  min-height: 100vh;
+  /* Force full height */
+  scroll-snap-align: start;
+  /* Snap to start of section */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Center content vertically */
+  position: relative;
+  /* For positioning context */
+}
+
+.section-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  /* Behind everything */
+  pointer-events: none;
+  /* Allow clicking through */
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 100;
+  padding: var(--spacing-md) 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nav-list {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--secondary-text);
+}
+
+.nav-link:hover {
+  color: var(--text-color);
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.lang-toggle {
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.lang-toggle:hover {
+  color: var(--text-color);
+}
+
+.lang-toggle span.active {
+  color: var(--text-color);
+  font-weight: 500;
+  /* Reduced from 600 */
+  border-bottom: 1px solid var(--text-color);
+}
+
+/* Hero */
+.hero {
+  padding-top: calc(var(--spacing-xl) + 80px);
+  /* Account for fixed header */
+  padding-bottom: var(--spacing-xl);
+  text-align: center;
+  /* Center align hero content */
+}
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Center align vertically for balance */
+  gap: var(--spacing-xl);
+  padding-top: 120px;
+  /* More top padding */
+  min-height: 60vh;
+  /* Ensure it takes up significant space */
+}
+
+.hero-profile-left {
+  flex: 1;
+  text-align: left;
+}
+
+.hero-intro-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  /* Align text block to the right side visually if needed, or keep left */
+  align-items: center;
+}
+
+.hero-intro-text {
+  font-size: 1.25rem;
+  /* Reduced from 2rem */
+  line-height: 1.6;
+  color: var(--text-color);
+  font-weight: 300;
+  /* Lighter weight */
+  max-width: 500px;
+  text-align: right;
+  /* Right align the intro text for asymmetry */
+}
+
+.profile-image-container {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--border-radius);
+  /* Updated to 8px */
+  overflow: hidden;
+  margin-bottom: var(--spacing-lg);
+  border: none;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-title {
+  font-size: 4rem;
+  /* Reduced from 5.5rem */
+  font-weight: 300;
+  /* Removed bold (was 700) */
+  margin-bottom: var(--spacing-xs);
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.4;
+  /* Increased from 1.2 to prevent clipping */
+  padding-top: 0.1em;
+  /* Add space for ascenders */
+  padding-bottom: 0.1em;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  /* Ensure padding works correctly */
+}
+
+.hero-subtitle {
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Cards - Minimalist / Gallery Style */
+.card {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: var(--border-radius);
+  /* Updated */
+  transition: opacity var(--transition-fast);
+}
+
+.card:hover {
+  transform: none;
+  opacity: 0.8;
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+  /* Reduced from 500/600 */
+  margin-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--spacing-sm);
+  display: inline-block;
+}
+
+.card-subtitle {
+  color: var(--secondary-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.education-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-xl);
+  /* More breathing room */
+}
+
+/* Design Section - Gallery Layout */
+.subsection {
+  margin-bottom: var(--spacing-xl);
+}
+
+.subsection-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 400;
+  /* Lighter weight for elegance */
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-color);
+  border-left: 2px solid var(--accent-color);
+  padding-left: var(--spacing-md);
+}
+
+.subsection-desc {
+  color: var(--secondary-text);
+  margin-bottom: var(--spacing-xl);
+  font-size: var(--font-size-lg);
+  max-width: 600px;
+  font-weight: 300;
+  /* Lighter description */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: left;
+    padding-top: 80px;
+    /* Reduced padding */
+    min-height: auto;
+    align-items: flex-start;
+  }
+
+  .hero-intro-right {
+    justify-content: flex-start;
+    padding-top: var(--spacing-md);
+  }
+
+  .hero-intro-text {
+    text-align: left;
+    font-size: 1.1rem;
+    /* Reduced from 1.5rem */
+    line-height: 1.5;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    /* Reduced from 3.5rem */
+    line-height: 1.2;
+  }
+
+  .design-grid {
+    grid-template-columns: 1fr;
+    /* 1 column on mobile */
+  }
+
+  /* Header adjustments for mobile */
+  .header-content {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .nav-wrapper {
+    width: 100%;
+    justify-content: center;
+    gap: var(--spacing-md);
+  }
+
+  .nav-list {
+    gap: var(--spacing-md);
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  /* Adjust scroll offset for taller mobile header */
+  .section {
+    scroll-margin-top: 140px;
+    /* Increased offset for stacked header */
+  }
+}
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* Uniform 2 columns */
+  gap: var(--spacing-xl);
+  /* Larger gap for cleaner look */
+}
+
+.project-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  /* Allow content to breathe */
+  display: flex;
+  flex-direction: column;
+  /* Removed grid-column spans */
+}
+
+.project-card.clickable {
+  cursor: pointer;
+  display: block;
+  /* Ensure anchor behaves like block */
+  text-decoration: none;
+  /* Remove default underline */
+}
+
+/* Project Detail Page */
+.project-detail-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-header {
+  padding: var(--spacing-lg) 0;
+}
+
+.back-link {
+  color: var(--secondary-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--text-color);
+}
+
+.project-intro {
+  margin-bottom: var(--spacing-xl);
+  max-width: 800px;
+}
+
+.project-detail-title {
+  font-size: 3rem;
+  font-weight: 500;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-color);
+}
+
+.project-detail-subtitle {
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  margin-bottom: var(--spacing-lg);
+}
+
+.project-detail-desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--secondary-text);
+}
+
+.project-embed-wrapper {
+  width: 100%;
+  padding: 0 var(--spacing-md);
+  /* Add some padding on sides */
+  display: flex;
+  justify-content: center;
+}
+
+.project-embed-container {
+  width: 100%;
+  max-width: 1600px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: #111;
+  border-radius: var(--border-radius);
+  /* Updated */
+  overflow: hidden;
+  margin-bottom: var(--spacing-xl);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.project-embed {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.project-card:hover {
+  transform: none;
+  border-color: transparent;
+}
+
+.thumbnail-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #27272a;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--spacing-md);
+  border-radius: var(--border-radius);
+  /* Added rounding to thumbnails */
+}
+
+.thumbnail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .thumbnail-image {
+  transform: scale(1.05);
+}
+
+.thumbnail.placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+.thumbnail.placeholder::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #27272a 25%, #3f3f46 25%, #3f3f46 50%, #27272a 50%, #27272a 75%, #3f3f46 75%, #3f3f46 100%);
+  background-size: 20px 20px;
+  opacity: 0.1;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .thumbnail.placeholder::after {
+  transform: scale(1.05);
+}
+
+.project-info {
+  padding: 0;
+  /* Remove padding */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-title {
+  font-size: 1.5rem;
+  font-weight: 400;
+  /* Reduced from 500 */
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-color);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--spacing-sm);
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.2em 0.5em;
+  /* Added padding for pill shape if desired, or keep minimal */
+  background: rgba(255, 255, 255, 0.05);
+  /* Added slight background for tag */
+  color: var(--secondary-text);
+  border: 1px solid var(--border-color);
+  /* Added border */
+  border-radius: var(--border-radius);
+  /* Updated */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.tag:not(:last-child)::after {
+  content: '';
+  /* Removed separator since we have bubbles now */
+  margin-left: 0;
+}
+
+.project-card:hover .tag {
+  border-color: transparent;
+  color: var(--text-color);
+  background: transparent;
+}
+
+/* Footer */
+.footer {
+  padding: var(--spacing-lg) 0;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--secondary-text);
+  margin-top: var(--spacing-xl);
+}
