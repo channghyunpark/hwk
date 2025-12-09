@@ -59,8 +59,8 @@ const content = {
           { title: 'Multi-grid Typing Tool', tags: ['Interaction', 'Web'], link: '/project/?id=letters' },
           { title: 'DSLR Camera Trophy', tags: ['Concept'], image: '/dslr_trophy.png' },
           { title: 'Axil', tags: ['Product', 'Concept'], image: '/axil.png' },
-          { title: 'Flura', tags: ['Product', 'Concept'] },
-          { title: 'Interactive Space', tags: ['Interactive Artwork', 'Working Prototype', 'Artwork'] }
+          { title: 'Flura', tags: ['Product', 'Concept'], image: '/flura.png' },
+          { title: 'Interactive Space', tags: ['Interactive Artwork', 'Working Prototype', 'Artwork'], image: '/interactivespace.png' }
         ]
       }
     },
@@ -133,8 +133,8 @@ const content = {
           { title: 'Multi-grid Typing Tool', tags: ['Interaction', '웹'], link: '/project/?id=letters' },
           { title: 'DSLR 카메라 트로피', tags: ['컨셉'], image: '/dslr_trophy.png' },
           { title: 'Axil', tags: ['제품', '컨셉'], image: '/axil.png' },
-          { title: 'Flura', tags: ['제품', '컨셉'] },
-          { title: '인터랙티브 스페이스', tags: ['인터랙티브 아트워크', '워킹 프로토타입', '아트워크'] }
+          { title: 'Flura', tags: ['제품', '컨셉'], image: '/flura.png' },
+          { title: '인터랙티브 스페이스', tags: ['인터랙티브 아트워크', '워킹 프로토타입', '아트워크'], image: '/interactivespace.png' }
         ]
       }
     },
