@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-    base: '/chp/', // Updated to match repository name 'chp'
+    base: '/', // Reverted for Vercel (serves from root)
     build: {
         outDir: 'dist',
         assetsDir: 'assets',
