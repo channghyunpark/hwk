@@ -175,7 +175,7 @@ const renderHeader = (t) => `
               ${currentTheme === 'dark' ? '🌙' : '☀️'}
             </button>
             <button id="lang-toggle" class="lang-toggle">
-              <span class="${currentLang === 'ko' ? 'active' : ''}">KOR</span> / <span class="${currentLang === 'en' ? 'active' : ''}">ENG</span>
+              <span class="${currentLang === 'ko' ? 'active' : ''}">한글</span> / <span class="${currentLang === 'en' ? 'active' : ''}">ENG</span>
             </button>
         </div>
       </div>
