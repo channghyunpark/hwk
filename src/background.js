@@ -102,12 +102,12 @@ export function initBackground() {
             { color: 0x06b6d4 }  // Back: Cyan
         ],
         light: [
-            { color: 0xe9d5ff }, // Right: Pale Purple
-            { color: 0xf1f5f9 }, // Left: Light Slate
-            { color: 0xe0e7ff }, // Top: Pale Indigo
+            { color: 0xfaf5ff }, // Right: Very Pale Purple
+            { color: 0xf8fafc }, // Left: Very Light Slate
+            { color: 0xf5f3ff }, // Top: Very Pale Indigo
             { color: 0xffffff }, // Bottom: White
-            { color: 0xdbeafe }, // Front: Pale Blue
-            { color: 0xcffafe }  // Back: Pale Cyan
+            { color: 0xf0f9ff }, // Front: Very Pale Blue
+            { color: 0xecfeff }  // Back: Very Pale Cyan
         ]
     };
 
@@ -129,7 +129,7 @@ export function initBackground() {
         if (theme === 'light') {
             gsap.to(scene.background, { r: 1, g: 1, b: 1, duration: 0.5 });
             gsap.to(scene.fog.color, { r: 1, g: 1, b: 1, duration: 0.5 });
-            gsap.to(ambientLight, { intensity: 2, duration: 0.5 }); // Softer ambient for light mode
+            gsap.to(ambientLight, { intensity: 4.5, duration: 0.5 }); // High intensity to wash out shadows
         } else {
             gsap.to(scene.background, { r: 0, g: 0, b: 0, duration: 0.5 });
             gsap.to(scene.fog.color, { r: 0, g: 0, b: 0, duration: 0.5 });
