@@ -278,6 +278,27 @@ a {
   border-bottom: 1px solid var(--text-color);
 }
 
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  color: var(--text-color);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
 /* Hero */
 .hero {
   padding-top: calc(var(--spacing-xl) + 80px);
