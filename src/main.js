@@ -289,13 +289,8 @@ const renderApp = () => {
       <section id="art" class="section">
         <div class="container">
           <h2 class="section-title">${t.art.title}</h2>
-          <div class="grid education-grid">
-            ${t.art.items.map(item => `
-              <div class="card">
-                <h3 class="card-title">${item.title}</h3>
-                <p class="card-subtitle">${item.subtitle}</p>
-              </div>
-            `).join('')}
+          <div class="art-gallery">
+            ${renderArtGallery()}
           </div>
         </div>
       </section>
@@ -321,6 +316,19 @@ const renderApp = () => {
     localStorage.setItem('theme', currentTheme);
     renderApp(); // Re-render to update icon
   });
+};
+
+// Load Art Images
+const artImages = import.meta.glob('./assets/art/*.(png|jpg|jpeg|JPG|PNG)', { eager: true, as: 'url' });
+const artImageList = Object.values(artImages);
+
+const renderArtGallery = () => {
+  if (artImageList.length === 0) return '<p>No artworks found.</p>';
+  return artImageList.map(src => `
+        <div class="art-item">
+            <img src="${src}" class="art-image" loading="lazy" alt="Artwork" />
+        </div>
+    `).join('');
 };
 
 renderApp();

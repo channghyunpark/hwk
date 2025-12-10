@@ -689,6 +689,35 @@ a {
   background: transparent;
 }
 
+/* Art Gallery */
+.art-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.art-item {
+  position: relative;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  aspect-ratio: 1;
+  /* Square tiles for uniformity, or remove for masonry if using column-count */
+  cursor: pointer;
+  background: var(--card-bg);
+}
+
+.art-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.art-item:hover .art-image {
+  transform: scale(1.05);
+}
+
 /* Footer */
 .footer {
   padding: var(--spacing-lg) 0;
