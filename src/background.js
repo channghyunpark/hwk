@@ -102,12 +102,12 @@ export function initBackground() {
             { color: 0x06b6d4 }  // Back: Cyan
         ],
         light: [
-            { color: 0xbae6fd }, // Right: Sky Blue
-            { color: 0xbfdbfe }, // Left: Blue-ish Sky
-            { color: 0xbae6fd }, // Top: Sky Blue
-            { color: 0xe0f2fe }, // Bottom: Pale Sky
-            { color: 0x7dd3fc }, // Front: Distinct Sky Blue
-            { color: 0xa5f3fc }  // Back: Cyan Sky
+            { color: 0x60a5c1 }, // Right: Muted Teal
+            { color: 0xb5d0eb }, // Left: Pale Blue
+            { color: 0x5bb4e5 }, // Top: Sky Blue
+            { color: 0xdeeffc }, // Bottom: Very Pale Blue
+            { color: 0x8fd0f0 }, // Front: Light Blue
+            { color: 0x96b2d8 }  // Back: Periwinkle
         ]
     };
 
