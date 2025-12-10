@@ -2,6 +2,11 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 
 export function initBackground() {
+    const existingContainer = document.getElementById('canvas-container');
+    if (existingContainer) {
+        existingContainer.remove();
+    }
+
     const container = document.createElement('div');
     container.id = 'canvas-container';
     document.body.prepend(container);
