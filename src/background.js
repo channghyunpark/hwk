@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 
-export function initBackground() {
+export function initBackground(initialTheme = 'dark') {
     const existingContainer = document.getElementById('canvas-container');
     if (existingContainer) {
         existingContainer.remove();
@@ -12,10 +12,33 @@ export function initBackground() {
     document.body.prepend(container);
 
     const scene = new THREE.Scene();
-    // Black Background
-    scene.background = new THREE.Color(0x000000);
-    // Add some fog for depth
-    scene.fog = new THREE.FogExp2(0x000000, 0.002);
+
+    // Color Palettes
+    const palette = {
+        dark: [
+            { color: 0x7c3aed }, // Right: Purple
+            { color: 0x64748b }, // Left: Slate
+            { color: 0x6366f1 }, // Top: Indigo
+            { color: 0x0f172a }, // Bottom: Dark
+            { color: 0x0a192f }, // Front: Navy
+            { color: 0x06b6d4 }  // Back: Cyan
+        ],
+        light: [
+            { color: 0x60a5c1 }, // Right: Muted Teal
+            { color: 0xb5d0eb }, // Left: Pale Blue
+            { color: 0x5bb4e5 }, // Top: Sky Blue
+            { color: 0xdeeffc }, // Bottom: Very Pale Blue
+            { color: 0x8fd0f0 }, // Front: Light Blue
+            { color: 0x96b2d8 }  // Back: Periwinkle
+        ]
+    };
+
+    const initialColors = initialTheme === 'light' ? palette.light : palette.dark;
+
+    // Initial Background & Fog
+    const bgHex = initialTheme === 'light' ? 0xffffff : 0x000000;
+    scene.background = new THREE.Color(bgHex);
+    scene.fog = new THREE.FogExp2(bgHex, 0.002);
 
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.set(0, 0, 30); // Initial Position
@@ -26,25 +49,20 @@ export function initBackground() {
     container.appendChild(renderer.domElement);
 
     // Geometry
-    // Geometry
     // Single Huge Object - The "Core"
     const geometry = new THREE.BoxGeometry(25, 25, 25);
 
     // Materials for each face (Right, Left, Top, Bottom, Front, Back)
-    const materials = [
-        new THREE.MeshStandardMaterial({ color: 0x7c3aed, metalness: 0.5, roughness: 0.2 }), // Right: Purple (Education)
-        new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.5, roughness: 0.2 }), // Left: Slate (Business)
-        new THREE.MeshStandardMaterial({ color: 0x6366f1, metalness: 0.5, roughness: 0.2 }), // Top: Indigo (Art)
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.5, roughness: 0.2 }), // Bottom: Dark (Footer)
-        new THREE.MeshStandardMaterial({ color: 0x0a192f, metalness: 0.6, roughness: 0.2 }), // Front: Navy (Hero)
-        new THREE.MeshStandardMaterial({ color: 0x06b6d4, metalness: 0.5, roughness: 0.2 }), // Back: Cyan (Design)
-    ];
+    const materials = initialColors.map(c =>
+        new THREE.MeshStandardMaterial({ color: c.color, metalness: 0.5, roughness: 0.2 })
+    );
 
     const cube = new THREE.Mesh(geometry, materials);
     scene.add(cube);
 
     // Lighting
-    const ambientLight = new THREE.AmbientLight(0x444444, 3);
+    const ambientIntensity = initialTheme === 'light' ? 3.5 : 3;
+    const ambientLight = new THREE.AmbientLight(0x444444, ambientIntensity);
     scene.add(ambientLight);
 
     const pointLight1 = new THREE.PointLight(0xffffff, 8, 100);
@@ -96,28 +114,9 @@ export function initBackground() {
         });
     };
 
-    // Color Palettes
-    const palette = {
-        dark: [
-            { color: 0x7c3aed }, // Right: Purple
-            { color: 0x64748b }, // Left: Slate
-            { color: 0x6366f1 }, // Top: Indigo
-            { color: 0x0f172a }, // Bottom: Dark
-            { color: 0x0a192f }, // Front: Navy
-            { color: 0x06b6d4 }  // Back: Cyan
-        ],
-        light: [
-            { color: 0x60a5c1 }, // Right: Muted Teal
-            { color: 0xb5d0eb }, // Left: Pale Blue
-            { color: 0x5bb4e5 }, // Top: Sky Blue
-            { color: 0xdeeffc }, // Bottom: Very Pale Blue
-            { color: 0x8fd0f0 }, // Front: Light Blue
-            { color: 0x96b2d8 }  // Back: Periwinkle
-        ]
-    };
-
     // Exported function to handle theme changes
     window.setTheme = (theme) => {
+        console.log('Setting theme to:', theme); // Debug log
         const targetColors = theme === 'light' ? palette.light : palette.dark;
 
         // Animate Material Colors
@@ -134,7 +133,7 @@ export function initBackground() {
         if (theme === 'light') {
             gsap.to(scene.background, { r: 1, g: 1, b: 1, duration: 0.5 });
             gsap.to(scene.fog.color, { r: 1, g: 1, b: 1, duration: 0.5 });
-            gsap.to(ambientLight, { intensity: 3.5, duration: 0.5 }); // Reduced from 4.5 to let color show
+            gsap.to(ambientLight, { intensity: 3.5, duration: 0.5 });
         } else {
             gsap.to(scene.background, { r: 0, g: 0, b: 0, duration: 0.5 });
             gsap.to(scene.fog.color, { r: 0, g: 0, b: 0, duration: 0.5 });

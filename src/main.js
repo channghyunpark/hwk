@@ -4,9 +4,7 @@ import { initBackground } from './background.js';
 const app = document.querySelector('#app');
 
 // Initialize background only if we are on the main page (app exists)
-if (app) {
-  initBackground();
-}
+// Moved initialization down to after currentTheme is defined
 
 const content = {
   en: {
@@ -162,10 +160,11 @@ let currentTheme = localStorage.getItem('theme') || 'dark';
 
 // Apply initial theme
 document.documentElement.setAttribute('data-theme', currentTheme);
-// Wait for background to init before setting theme
-setTimeout(() => {
-  if (window.setTheme) window.setTheme(currentTheme);
-}, 100);
+
+// Initialize background with current theme
+if (app) {
+  initBackground(currentTheme);
+}
 
 const renderHeader = (t) => `
   <header class="header">
