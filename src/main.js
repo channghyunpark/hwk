@@ -158,6 +158,14 @@ const content = {
 };
 
 let currentLang = 'en';
+let currentTheme = localStorage.getItem('theme') || 'dark';
+
+// Apply initial theme
+document.documentElement.setAttribute('data-theme', currentTheme);
+// Wait for background to init before setting theme
+setTimeout(() => {
+  if (window.setTheme) window.setTheme(currentTheme);
+}, 100);
 
 const renderHeader = (t) => `
   <header class="header">
@@ -172,9 +180,14 @@ const renderHeader = (t) => `
             <li><a href="#art" class="nav-link">${t.nav.art}</a></li>
           </ul>
         </nav>
-        <button id="lang-toggle" class="lang-toggle">
-          <span class="${currentLang === 'ko' ? 'active' : ''}">KOR</span> / <span class="${currentLang === 'en' ? 'active' : ''}">ENG</span>
-        </button>
+        <div class="controls" style="display: flex; gap: 1rem; align-items: center;">
+            <button id="theme-toggle" class="lang-toggle" aria-label="Toggle Theme">
+              ${currentTheme === 'dark' ? '🌙' : '☀️'}
+            </button>
+            <button id="lang-toggle" class="lang-toggle">
+              <span class="${currentLang === 'ko' ? 'active' : ''}">KOR</span> / <span class="${currentLang === 'en' ? 'active' : ''}">ENG</span>
+            </button>
+        </div>
       </div>
     </div>
   </header>
@@ -305,10 +318,19 @@ const renderApp = () => {
     </main>
   `;
 
-  // Re-attach event listener
+  // Language Toggle
   document.getElementById('lang-toggle').addEventListener('click', () => {
     currentLang = currentLang === 'en' ? 'ko' : 'en';
     renderApp();
+  });
+
+  // Theme Toggle
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    localStorage.setItem('theme', currentTheme);
+    if (window.setTheme) window.setTheme(currentTheme);
+    renderApp(); // Re-render to update icon
   });
 
   // 3D Background Transition Observer

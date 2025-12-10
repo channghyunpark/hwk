@@ -91,6 +91,19 @@ export function initBackground() {
         });
     };
 
+    // Exported function to handle theme changes
+    window.setTheme = (theme) => {
+        if (theme === 'light') {
+            gsap.to(scene.background, { r: 1, g: 1, b: 1, duration: 0.5 });
+            gsap.to(scene.fog.color, { r: 1, g: 1, b: 1, duration: 0.5 });
+            gsap.to(ambientLight, { intensity: 5, duration: 0.5 }); // Brighter ambient
+        } else {
+            gsap.to(scene.background, { r: 0, g: 0, b: 0, duration: 0.5 });
+            gsap.to(scene.fog.color, { r: 0, g: 0, b: 0, duration: 0.5 });
+            gsap.to(ambientLight, { intensity: 3, duration: 0.5 }); // Standard ambient
+        }
+    };
+
     // Animation Loop
     function animate() {
         requestAnimationFrame(animate);
