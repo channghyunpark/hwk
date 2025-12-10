@@ -1,10 +1,6 @@
 import './style.css'
-import { initBackground } from './background.js';
 
 const app = document.querySelector('#app');
-
-// Initialize background only if we are on the main page (app exists)
-// Moved initialization down to after currentTheme is defined
 
 const content = {
   en: {
@@ -160,11 +156,6 @@ let currentTheme = localStorage.getItem('theme') || 'dark';
 
 // Apply initial theme
 document.documentElement.setAttribute('data-theme', currentTheme);
-
-// Initialize background with current theme
-if (app) {
-  initBackground(currentTheme);
-}
 
 const renderHeader = (t) => `
   <header class="header">
@@ -328,29 +319,7 @@ const renderApp = () => {
     currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', currentTheme);
     localStorage.setItem('theme', currentTheme);
-    if (window.setTheme) window.setTheme(currentTheme);
     renderApp(); // Re-render to update icon
-  });
-
-  // 3D Background Transition Observer
-  const sections = document.querySelectorAll('.section');
-  const observerOptions = {
-    threshold: 0.5 // Trigger when 50% of section is visible
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const index = Array.from(sections).indexOf(entry.target);
-        if (window.transitionToSection) {
-          window.transitionToSection(index);
-        }
-      }
-    });
-  }, observerOptions);
-
-  sections.forEach(section => {
-    observer.observe(section);
   });
 };
 
