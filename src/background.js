@@ -91,16 +91,49 @@ export function initBackground() {
         });
     };
 
+    // Color Palettes
+    const palette = {
+        dark: [
+            { color: 0x7c3aed }, // Right: Purple
+            { color: 0x64748b }, // Left: Slate
+            { color: 0x6366f1 }, // Top: Indigo
+            { color: 0x0f172a }, // Bottom: Dark
+            { color: 0x0a192f }, // Front: Navy
+            { color: 0x06b6d4 }  // Back: Cyan
+        ],
+        light: [
+            { color: 0xe9d5ff }, // Right: Pale Purple
+            { color: 0xf1f5f9 }, // Left: Light Slate
+            { color: 0xe0e7ff }, // Top: Pale Indigo
+            { color: 0xffffff }, // Bottom: White
+            { color: 0xdbeafe }, // Front: Pale Blue
+            { color: 0xcffafe }  // Back: Pale Cyan
+        ]
+    };
+
     // Exported function to handle theme changes
     window.setTheme = (theme) => {
+        const targetColors = theme === 'light' ? palette.light : palette.dark;
+
+        // Animate Material Colors
+        materials.forEach((mat, i) => {
+            const target = new THREE.Color(targetColors[i].color);
+            gsap.to(mat.color, {
+                r: target.r,
+                g: target.g,
+                b: target.b,
+                duration: 0.5
+            });
+        });
+
         if (theme === 'light') {
             gsap.to(scene.background, { r: 1, g: 1, b: 1, duration: 0.5 });
             gsap.to(scene.fog.color, { r: 1, g: 1, b: 1, duration: 0.5 });
-            gsap.to(ambientLight, { intensity: 5, duration: 0.5 }); // Brighter ambient
+            gsap.to(ambientLight, { intensity: 2, duration: 0.5 }); // Softer ambient for light mode
         } else {
             gsap.to(scene.background, { r: 0, g: 0, b: 0, duration: 0.5 });
             gsap.to(scene.fog.color, { r: 0, g: 0, b: 0, duration: 0.5 });
-            gsap.to(ambientLight, { intensity: 3, duration: 0.5 }); // Standard ambient
+            gsap.to(ambientLight, { intensity: 3, duration: 0.5 });
         }
     };
 
