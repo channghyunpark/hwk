@@ -103,7 +103,8 @@ export const projectData = {
             role: 'Researcher',
             tools: 'AI, HCI',
             sections: [
-                { type: 'text', content: 'Content coming soon.' }
+                { type: 'text', content: 'This project was featured in a news article.' },
+                { type: 'text', content: '<a href="https://n.news.naver.com/mnews/article/469/0000902368" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: var(--text-color);">Read the News Article (Naver News)</a>' }
             ],
             back: 'Back to Portfolio'
         },
@@ -114,7 +115,8 @@ export const projectData = {
             role: '연구',
             tools: 'AI, HCI',
             sections: [
-                { type: 'text', content: '내용 준비 중입니다.' }
+                { type: 'text', content: '이 프로젝트는 뉴스 기사에 소개되었습니다.' },
+                { type: 'text', content: '<a href="https://n.news.naver.com/mnews/article/469/0000902368" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: var(--text-color);">뉴스 기사 보러가기 (네이버 뉴스)</a>' }
             ],
             back: '포트폴리오로 돌아가기'
         }

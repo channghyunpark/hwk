@@ -56,7 +56,9 @@ const renderProjectCard = (project) => {
   `;
 
   if (project.link) {
-    return `<a href="${project.link}" class="project-card clickable">${cardContent}</a>`;
+    const isExternal = project.link.startsWith('http');
+    const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${project.link}" class="project-card clickable" ${targetAttr}>${cardContent}</a>`;
   }
 
   return `<div class="project-card">${cardContent}</div>`;
@@ -85,19 +87,37 @@ const renderApp = () => {
     ${renderHeader(t)}
     ${renderHero(t)}
     <main>
-      <section id="education" class="section">
+      <section class="section">
         <div class="container">
-          <h2 class="section-title">${t.education.title}</h2>
-          <div class="grid education-grid">
-            <div class="card">
-              <h3 class="card-title">${t.education.kaist.title}</h3>
-              <p class="card-subtitle">${t.education.kaist.major}</p>
-              <p class="card-subtitle">${t.education.kaist.doubleMajor}</p>
-              <p class="card-subtitle">${t.education.kaist.minor}</p>
+          <div class="parallel-grid" style="width: 100%; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem 2rem; align-items: start;">
+            <div id="education" class="parallel-item" style="width: 100%; margin: 0; padding: 0; text-align: left;">
+              <h2 class="section-title" style="margin-left: 0; padding-left: 0;">${t.education.title}</h2>
+              <div class="grid education-grid">
+                <div class="card">
+                  <h3 class="card-title">${t.education.kaist.title}</h3>
+                  <p class="card-subtitle">${t.education.kaist.major}</p>
+                  <p class="card-subtitle">${t.education.kaist.doubleMajor}</p>
+                  <p class="card-subtitle">${t.education.kaist.minor}</p>
+                </div>
+                <div class="card">
+                  <h3 class="card-title">${t.education.highschool.title}</h3>
+                  <p class="card-subtitle">${t.education.highschool.desc}</p>
+                </div>
+              </div>
             </div>
-            <div class="card">
-              <h3 class="card-title">${t.education.highschool.title}</h3>
-              <p class="card-subtitle">${t.education.highschool.desc}</p>
+
+            <div id="internship" class="parallel-item" style="width: 100%; margin: 0; padding: 0; text-align: left;">
+              <h2 class="section-title" style="margin-left: 0; padding-left: 0;">${t.internship.title}</h2>
+              <p class="subsection-desc">${t.internship.desc}</p>
+              <div class="grid education-grid">
+                ${t.internship.items.map(item => `
+                  <div class="card">
+                    <h3 class="card-title">${item.title}</h3>
+                    ${item.subtitle ? `<p class="card-subtitle">${item.subtitle}</p>` : ''}
+                    ${item.list ? `<ul class="project-list">${item.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
+                  </div>
+                `).join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -108,22 +128,6 @@ const renderApp = () => {
           <h2 class="section-title">${t.work.title}</h2>
           <div class="grid design-grid">
             ${t.work.items.map(renderProjectCard).join('')}
-          </div>
-        </div>
-      </section>
-
-      <section id="internship" class="section">
-        <div class="container">
-          <h2 class="section-title">${t.internship.title}</h2>
-          <p class="subsection-desc">${t.internship.desc}</p>
-          <div class="grid education-grid">
-            ${t.internship.items.map(item => `
-              <div class="card">
-                <h3 class="card-title">${item.title}</h3>
-                ${item.subtitle ? `<p class="card-subtitle">${item.subtitle}</p>` : ''}
-                ${item.list ? `<ul class="project-list">${item.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
-              </div>
-            `).join('')}
           </div>
         </div>
       </section>

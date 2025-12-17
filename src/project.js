@@ -16,7 +16,9 @@ const renderHero = (t) => `
     <section class="project-hero">
         <div class="container project-hero-content">
             <h1 class="project-hero-title">${t.title}</h1>
-            <p class="project-hero-subtitle">${t.subtitle}</p>
+            <div class="tags project-hero-tags">
+                ${t.subtitle.split('/').map(tag => `<span class="tag">${tag.trim()}</span>`).join('')}
+            </div>
             
             <div class="project-meta-grid">
                 <div class="meta-item">
@@ -57,7 +59,7 @@ const renderContent = (sections) => {
     } else if (section.type === 'embed') {
       return `
                 <section class="content-block embed-block full-width-media">
-                    <div class="project-embed-wrapper">
+                    <div class="container">
                         <div class="project-embed-container">
                             <iframe src="${section.src}" class="project-embed" frameborder="0" allowfullscreen></iframe>
                         </div>

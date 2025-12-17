@@ -36,8 +36,13 @@
 
 [data-theme="light"] {
   --bg-color: #ffffff;
-  /* Fallback */
-  --bg-gradient: #ffffff;
+  --bg-gradient:
+    radial-gradient(circle at 20% 30%, rgba(135, 206, 235, 0.3), transparent 25%),
+    radial-gradient(circle at 80% 70%, rgba(255, 99, 71, 0.25), transparent 25%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 128, 0.08), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(135, 206, 235, 0.2), transparent 20%),
+    radial-gradient(circle at 15% 80%, rgba(255, 99, 71, 0.15), transparent 20%),
+    #ffffff;
   /* Subtle light gradient */
   /* Slightly off-white for better contrast */
   --card-bg: rgba(0, 0, 0, 0.03);
@@ -56,7 +61,12 @@
   --card-bg: #1a1a1a;
   --border-color: #333;
   --header-bg: rgba(10, 10, 10, 0.8);
-  --bg-gradient: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  --bg-gradient:
+    radial-gradient(circle at 15% 50%, rgba(135, 206, 235, 0.4), transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(255, 99, 71, 0.4), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 128, 0.5), transparent 70%),
+    linear-gradient(135deg, #050505 0%, #101010 100%);
+  /* Sky blue, Sunset, Navy spots over dark base */
   --accent-color: #3375FF;
   /* Lighter Blue for Dark Mode */
 }
@@ -158,8 +168,8 @@ body {
 
 html {
   background: var(--bg-gradient);
-  background-attachment: fixed;
-  /* Keep gradient fixed during scroll */
+  background-attachment: scroll;
+  /* Scroll background with content */
   scroll-snap-type: y mandatory;
   /* Enable vertical scroll snap */
   scroll-behavior: smooth;
@@ -176,11 +186,16 @@ a {
 
 /* Utilities */
 .container {
-  max-width: 1600px;
-  /* Increased from 1200px */
+  max-width: 1400px;
+  /* Reduced from 1600px for better margins */
   margin: 0 auto;
-  padding: 0 var(--spacing-md);
+  padding: 0 var(--spacing-lg);
+  /* Increased padding */
 }
+
+/* ... */
+
+
 
 .section {
   padding: var(--spacing-xl) 0;
@@ -194,6 +209,7 @@ a {
   /* Center content vertically */
   position: relative;
   /* For positioning context */
+  text-align: left;
 }
 
 .section-title {
@@ -457,8 +473,40 @@ a {
 }
 
 .education-grid {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--spacing-xl);
+  grid-template-columns: 1fr;
+  /* Single column for list items */
+  gap: var(--spacing-lg);
+}
+
+/* Parallel Layout */
+.parallel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem 2rem;
+  /* Match design-grid gap */
+  align-items: start;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.parallel-item {
+  min-width: 0;
+  /* Prevent overflow */
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.parallel-item .section-title {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.parallel-item .section-title {
+  margin-left: 0;
+  padding-left: 0;
 }
 
 /* Design Section - Gallery Layout */
@@ -496,6 +544,16 @@ a {
     padding-top: 80px;
     min-height: auto;
     align-items: flex-start;
+  }
+
+  .parallel-grid {
+    grid-template-columns: 1fr;
+    /* Stack on mobile */
+    gap: var(--spacing-xl);
+  }
+
+  .parallel-item {
+    width: 100%;
   }
 
   .hero-intro-right {
@@ -613,11 +671,9 @@ a {
   line-height: 1.1;
 }
 
-.project-hero-subtitle {
-  font-size: 1.5rem;
-  color: var(--accent-color);
+.project-hero-tags {
   margin-bottom: var(--spacing-xl);
-  font-weight: 300;
+  margin-top: var(--spacing-md);
 }
 
 .project-meta-grid {
@@ -658,11 +714,8 @@ a {
 }
 
 .text-block {
-  max-width: 1000px;
-  /* Wider text block */
-  margin-left: 0;
-  /* Left align */
-  margin-right: auto;
+  width: 100%;
+  margin: 0 0 var(--spacing-xl) 0;
 }
 
 .project-text {
@@ -672,6 +725,10 @@ a {
   color: var(--text-color);
   /* Darker text for readability */
   font-weight: 300;
+  max-width: 1000px;
+  /* Limit line length */
+  margin: 0;
+  /* Left align */
 }
 
 .full-width-media {
