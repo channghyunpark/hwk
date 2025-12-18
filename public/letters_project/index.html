@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Multi-Mode Typing Layout — Continue-on-Grid + Zoom/Pan (v0.7.1—fullscreen)</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <div class="stage" id="stage" aria-label="렌더 스테이지">
+    <div class="start-overlay" id="startOverlay">
+      <p>Click anywhere to start typing.</p>
+    </div>
+    <div id="content" class="content"></div>
+
+    <!-- Panel: only dark-mode toggle remains -->
+    <section class="panel" id="panel">
+      <button class="reset-toggle" id="resetAll" title="Reset all content">Reset</button>
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
+      <!-- proxy input stays hidden; keep in DOM -->
+      <textarea id="proxyInput" class="proxyInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="0"></textarea>
+    </section>
+
+    <!-- Zoom dock -->
+    <div class="zoomDock">
+      <button class="zbtn" data-zoom="out" title="Zoom out">−</button>
+      <button class="zbtn" data-zoom="reset" title="Reset to 100%">100%</button>
+      <button class="zbtn" data-zoom="in" title="Zoom in">+</button>
+      <button class="zbtn" data-zoom="fit" title="Fit to view">Fit</button>
+    </div>
+
+    <div class="pan-hint">Tab to change mode • Drag to pan</div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
