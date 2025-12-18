@@ -1006,3 +1006,20 @@ a {
 .content-block + .content-block {
   margin-top: var(--spacing-xl);
 }
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+  padding: var(--spacing-sm) var(--spacing-md);
+  transition: color var(--transition-fast);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn-text:hover {
+  color: var(--accent-color);
+}

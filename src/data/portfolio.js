@@ -29,17 +29,17 @@ export const content = {
             title: 'Work',
             items: [
                 { title: 'Graduation Thesis', tags: ['Thesis'], link: '/project/?id=thesis' },
-                { title: 'Catalyze', tags: ['User Research'], link: '/project/?id=finance-ux', image: '/cat.png' },
+                { title: 'Catalyze', tags: ['User Research'], link: '/project/?id=finance-ux', image: '/cat.png', featured: true },
                 { title: 'RoF System', tags: ['User Research', 'AI Agent', 'CIDR'], link: '/project/?id=rof-system' },
                 { title: 'URP Project', tags: ['Research'], link: '/project/?id=urp' },
-                { title: 'ARTIFIT', tags: ['Interaction', 'Working Prototype'], image: '/artifit.png', link: '/project/?id=artifit' },
+                { title: 'ARTIFIT', tags: ['Interaction', 'Working Prototype'], image: '/artifit.png', link: '/project/?id=artifit', featured: true },
                 { title: 'Lamp Scale', tags: ['Interaction', 'Working Prototype'], image: '/lampscale.png', link: '/project/?id=lampscale' },
-                { title: 'RRCC', tags: ['Interaction', 'Working Prototype'], image: '/rrcc.jpg', link: '/project/?id=rrcc' },
+                { title: 'RRCC', tags: ['Interaction', 'Working Prototype'], image: '/rrcc.jpg', link: '/project/?id=rrcc', featured: true },
                 { title: 'Multi-grid Typing Tool', tags: ['Interaction', 'Web'], image: '/letters.png', link: '/project/?id=letters' },
                 { title: 'DSLR Camera Trophy', tags: ['Concept'], image: '/dslr_trophy.png', link: '/project/?id=dslr-trophy' },
                 { title: 'Axil', tags: ['Product', 'Concept'], image: '/axil.png', link: '/project/?id=axil' },
                 { title: 'Flura', tags: ['Product', 'Concept'], image: '/flura.png', link: '/project/?id=flura' },
-                { title: 'Attune', tags: ['Interactive Artwork', 'Working Prototype', 'Artwork'], image: '/attune.jpg', link: '/project/?id=attune' }
+                { title: 'Attune', tags: ['Interactive Artwork', 'Working Prototype', 'Artwork'], image: '/attune.jpg', link: '/project/?id=attune', featured: true }
             ]
         },
         internship: {

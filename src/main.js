@@ -92,8 +92,19 @@ const renderApp = () => {
           <div class="section-content-wrapper full-width">
             <h2 class="section-title">${t.work.title}</h2>
             <div class="grid design-grid">
-              ${t.work.items.map(renderProjectCard).join('')}
+              ${t.work.items.filter(item => item.featured).map(renderProjectCard).join('')}
             </div>
+            ${t.work.items.some(item => !item.featured) ? `
+              <div id="other-works" class="grid design-grid" style="display: none; margin-top: var(--spacing-md);">
+                ${t.work.items.filter(item => !item.featured).map(renderProjectCard).join('')}
+              </div>
+              <div id="view-all-container" class="view-all-container" style="text-align: center; margin-top: var(--spacing-xl);">
+                <button id="view-all-btn" class="btn-text">View All Works</button>
+              </div>
+              <div id="show-less-container" class="view-all-container" style="text-align: center; margin-top: var(--spacing-xl); display: none;">
+                <button id="show-less-btn" class="btn-text">Show Less</button>
+              </div>
+            ` : ''}
           </div>
         </div>
       </section>
@@ -196,6 +207,29 @@ const renderApp = () => {
     localStorage.setItem('theme', currentTheme);
     renderApp(); // Re-render to update icon
   });
+
+  // View All / Show Less Toggle
+  const viewAllBtn = document.getElementById('view-all-btn');
+  const showLessBtn = document.getElementById('show-less-btn');
+  const otherWorksDiv = document.getElementById('other-works');
+  const viewAllContainer = document.getElementById('view-all-container');
+  const showLessContainer = document.getElementById('show-less-container');
+
+  if (viewAllBtn && otherWorksDiv && viewAllContainer && showLessContainer) {
+    viewAllBtn.addEventListener('click', () => {
+      otherWorksDiv.style.display = 'grid';
+      viewAllContainer.style.display = 'none';
+      showLessContainer.style.display = 'block';
+    });
+
+    showLessBtn.addEventListener('click', () => {
+      otherWorksDiv.style.display = 'none';
+      viewAllContainer.style.display = 'block';
+      showLessContainer.style.display = 'none';
+      // Optional: Scroll back to the work section title to maintain context
+      document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
 };
 
 renderApp();
