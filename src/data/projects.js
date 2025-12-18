@@ -77,7 +77,7 @@ export const projectData = {
             role: 'UX Researcher',
             tools: 'Figma, User Testing',
             sections: [
-                { type: 'image', src: '/catalyze.png' },
+                { type: 'image', src: '/cat.png' },
                 { type: 'text', content: 'Content coming soon.' }
             ],
             back: 'Back to Portfolio'
@@ -89,7 +89,7 @@ export const projectData = {
             role: 'UX 리서처',
             tools: 'Figma, 사용자 테스트',
             sections: [
-                { type: 'image', src: '/catalyze.png' },
+                { type: 'image', src: '/cat.png' },
                 { type: 'text', content: '내용 준비 중입니다.' }
             ],
             back: '포트폴리오로 돌아가기'
@@ -154,6 +154,7 @@ export const projectData = {
             tools: 'Arduino, Processing',
             sections: [
                 { type: 'image', src: '/artifit.png' },
+                { type: 'embed', src: 'https://www.youtube.com/embed/C48TwVEoPx0' },
                 { type: 'text', content: 'Content coming soon.' }
             ],
             back: 'Back to Portfolio'
@@ -166,6 +167,7 @@ export const projectData = {
             tools: '아두이노, 프로세싱',
             sections: [
                 { type: 'image', src: '/artifit.png' },
+                { type: 'embed', src: 'https://www.youtube.com/embed/C48TwVEoPx0' },
                 { type: 'text', content: '내용 준비 중입니다.' }
             ],
             back: '포트폴리오로 돌아가기'
@@ -197,9 +199,9 @@ export const projectData = {
             back: '포트폴리오로 돌아가기'
         }
     },
-    time: {
+    rrcc: {
         en: {
-            title: 'Time',
+            title: 'RRCC',
             subtitle: 'Interaction / Working Prototype',
             year: '2023',
             role: 'Designer',
@@ -210,7 +212,7 @@ export const projectData = {
             back: 'Back to Portfolio'
         },
         ko: {
-            title: 'Time',
+            title: 'RRCC',
             subtitle: '인터랙션 / 워킹 프로토타입',
             year: '2023',
             role: '디자이너',
@@ -299,15 +301,39 @@ export const projectData = {
             back: '포트폴리오로 돌아가기'
         }
     },
+    djing: {
+        en: {
+            title: 'DJing',
+            subtitle: 'Exhibition',
+            sections: [
+                { type: 'embed', src: 'https://www.youtube.com/embed/XsHHvW1vvyI', caption: 'piano disco house!' },
+                { type: 'embed', src: 'https://www.youtube.com/embed/fGt7SQo09vY?start=9954', caption: 'G-Artience 2025 <Nuance> Live Set' },
+
+            ],
+            back: 'Back to Portfolio'
+        },
+        ko: {
+            title: '디제잉',
+            subtitle: '전시',
+            sections: [
+                { type: 'embed', src: 'https://www.youtube.com/embed/XsHHvW1vvyI', caption: 'piano disco house!' },
+                { type: 'embed', src: 'https://www.youtube.com/embed/fGt7SQo09vY?start=9954', caption: 'G-Artience 2025 <Nuance> Live Set' },
+
+            ],
+            back: '포트폴리오로 돌아가기'
+        }
+    },
     attune: {
         en: {
             title: 'Attune',
             subtitle: 'Interactive Artwork',
-            year: '2023',
-            role: 'Media Artist',
-            tools: 'TouchDesigner, Arduino',
+            year: '2025',
+            role: 'Solo Project',
+            advisor: 'Yiyun Kang',
+            tools: 'Web, Physical Computing',
             sections: [
-                { type: 'image', src: '/attune.jpg' },
+
+                { type: 'embed', src: 'https://www.youtube.com/embed/KOxFrA9gMG4' },
                 { type: 'text', content: 'Content coming soon.' }
             ],
             back: 'Back to Portfolio'
@@ -315,11 +341,13 @@ export const projectData = {
         ko: {
             title: 'Attune',
             subtitle: '인터랙티브 아트워크',
-            year: '2023',
-            role: '미디어 아티스트',
-            tools: '터치디자이너, 아두이노',
+            year: '2025',
+            role: '개인 프로젝트',
+            advisor: '강이연',
+            tools: '웹, 피지컬 컴퓨팅',
             sections: [
-                { type: 'image', src: '/attune.jpg' },
+
+                { type: 'embed', src: 'https://www.youtube.com/embed/KOxFrA9gMG4' },
                 { type: 'text', content: '내용 준비 중입니다.' }
             ],
             back: '포트폴리오로 돌아가기'

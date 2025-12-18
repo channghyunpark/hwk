@@ -3,13 +3,19 @@ import './style.css'
 
 const app = document.querySelector('#project-app');
 
-// Apply theme
-const currentTheme = localStorage.getItem('theme') || 'dark';
-document.documentElement.setAttribute('data-theme', currentTheme);
-
 // Get project ID from URL
 const urlParams = new URLSearchParams(window.location.search);
 const projectId = urlParams.get('id');
+
+// Apply theme
+let currentTheme = localStorage.getItem('theme') || 'dark';
+if (projectId === 'djing') {
+  currentTheme = 'dark';
+}
+document.documentElement.setAttribute('data-theme', currentTheme);
+
+// Apply simplified gradient for detail pages
+document.body.classList.add('project-detail-page-body');
 const lang = urlParams.get('lang') || 'en';
 
 const renderHero = (t) => `
@@ -20,20 +26,29 @@ const renderHero = (t) => `
                 ${t.subtitle.split('/').map(tag => `<span class="tag">${tag.trim()}</span>`).join('')}
             </div>
             
+            ${(t.year || t.role || t.tools || t.advisor) ? `
             <div class="project-meta-grid">
+                ${t.year ? `
                 <div class="meta-item">
                     <span class="meta-label">Year</span>
                     <span class="meta-value">${t.year}</span>
-                </div>
+                </div>` : ''}
+                ${t.role ? `
                 <div class="meta-item">
                     <span class="meta-label">Role</span>
                     <span class="meta-value">${t.role}</span>
-                </div>
+                </div>` : ''}
+                ${t.advisor ? `
+                <div class="meta-item">
+                    <span class="meta-label">Advisor</span>
+                    <span class="meta-value">${t.advisor}</span>
+                </div>` : ''}
+                ${t.tools ? `
                 <div class="meta-item">
                     <span class="meta-label">Tools</span>
                     <span class="meta-value">${t.tools}</span>
-                </div>
-            </div>
+                </div>` : ''}
+            </div>` : ''}
         </div>
     </section>
 `;
@@ -63,6 +78,7 @@ const renderContent = (sections) => {
                         <div class="project-embed-container">
                             <iframe src="${section.src}" class="project-embed" frameborder="0" allowfullscreen></iframe>
                         </div>
+                        ${section.caption ? `<p class="media-caption">${section.caption}</p>` : ''}
                     </div>
                 </section>
             `;
