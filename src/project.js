@@ -22,9 +22,10 @@ const renderHero = (t) => `
     <section class="project-hero">
         <div class="container project-hero-content">
             <h1 class="project-hero-title">${t.title}</h1>
+            ${t.subtitle ? `
             <div class="tags project-hero-tags">
                 ${t.subtitle.split('/').map(tag => `<span class="tag">${tag.trim()}</span>`).join('')}
-            </div>
+            </div>` : ''}
             
             ${(t.year || t.role || t.tools || t.advisor) ? `
             <div class="project-meta-grid">

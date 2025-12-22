@@ -207,6 +207,7 @@ export const projectData = {
             role: 'Designer',
             tools: 'Prototyping',
             sections: [
+                { type: 'image', src: '/rrcc.jpg' },
                 { type: 'text', content: 'Content coming soon.' }
             ],
             back: 'Back to Portfolio'
@@ -218,6 +219,7 @@ export const projectData = {
             role: '디자이너',
             tools: '프로토타이핑',
             sections: [
+                { type: 'image', src: '/rrcc.jpg' },
                 { type: 'text', content: '내용 준비 중입니다.' }
             ],
             back: '포트폴리오로 돌아가기'
@@ -304,20 +306,20 @@ export const projectData = {
     djing: {
         en: {
             title: 'DJing',
-            subtitle: 'Exhibition',
             sections: [
+                { type: 'embed', src: 'https://www.youtube.com/embed/d4XmXNfybxE', caption: 'ISMIR 2025 unofficial djing party' },
                 { type: 'embed', src: 'https://www.youtube.com/embed/XsHHvW1vvyI', caption: 'piano disco house!' },
-                { type: 'embed', src: 'https://www.youtube.com/embed/fGt7SQo09vY?start=9954', caption: 'G-Artience 2025 <Nuance> Live Set' },
+                { type: 'embed', src: 'https://www.youtube.com/embed/fGt7SQo09vY?start=9954', caption: 'Participated as DJ at G Artience' },
 
             ],
             back: 'Back to Portfolio'
         },
         ko: {
             title: '디제잉',
-            subtitle: '전시',
             sections: [
+                { type: 'embed', src: 'https://www.youtube.com/embed/d4XmXNfybxE', caption: 'ISMIR 2025 unofficial djing party' },
                 { type: 'embed', src: 'https://www.youtube.com/embed/XsHHvW1vvyI', caption: 'piano disco house!' },
-                { type: 'embed', src: 'https://www.youtube.com/embed/fGt7SQo09vY?start=9954', caption: 'G-Artience 2025 <Nuance> Live Set' },
+                { type: 'embed', src: 'https://www.youtube.com/embed/fGt7SQo09vY?start=9954', caption: 'Participated as DJ at G Artience' },
 
             ],
             back: '포트폴리오로 돌아가기'
@@ -349,6 +351,22 @@ export const projectData = {
 
                 { type: 'embed', src: 'https://www.youtube.com/embed/KOxFrA9gMG4' },
                 { type: 'text', content: '내용 준비 중입니다.' }
+            ],
+            back: '포트폴리오로 돌아가기'
+        }
+    },
+    painting: {
+        en: {
+            title: 'Painting',
+            sections: [
+                { type: 'text', content: 'Gallery content coming soon.' }
+            ],
+            back: 'Back to Portfolio'
+        },
+        ko: {
+            title: '페인팅',
+            sections: [
+                { type: 'text', content: '갤러리 준비 중입니다.' }
             ],
             back: '포트폴리오로 돌아가기'
         }

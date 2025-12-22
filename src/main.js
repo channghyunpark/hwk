@@ -16,10 +16,11 @@ const renderHeader = (t) => `
       <div class="nav-wrapper">
         <nav class="nav">
           <ul class="nav-list">
-            <li><a href="#education" class="nav-link">${t.nav.education}</a></li>
             <li><a href="#work" class="nav-link">${t.nav.work}</a></li>
-            <li><a href="#internship" class="nav-link">${t.nav.internship}</a></li>
-            <li><a href="#art" class="nav-link">${t.nav.art}</a></li>
+            <li><a href="#experience" class="nav-link">${t.nav.experience}</a></li>
+            <li><a href="#research" class="nav-link">${t.nav.research}</a></li>
+            <li><a href="#archive" class="nav-link">${t.nav.archive}</a></li>
+            <li><a href="#about" class="nav-link">${t.nav.about}</a></li>
           </ul>
         </nav>
         <div class="controls" style="display: flex; gap: 1rem; align-items: center;">
@@ -92,70 +93,30 @@ const renderApp = () => {
           <div class="section-content-wrapper full-width">
             <h2 class="section-title">${t.work.title}</h2>
             <div class="grid design-grid">
-              ${t.work.items.filter(item => item.featured).map(renderProjectCard).join('')}
+            <div class="grid design-grid">
+              ${t.work.items.map(renderProjectCard).join('')}
             </div>
-            ${t.work.items.some(item => !item.featured) ? `
-              <div id="other-works" class="grid design-grid" style="display: none; margin-top: var(--spacing-md);">
-                ${t.work.items.filter(item => !item.featured).map(renderProjectCard).join('')}
-              </div>
-              <div id="view-all-container" class="view-all-container" style="text-align: center; margin-top: var(--spacing-xl);">
-                <button id="view-all-btn" class="btn-text">View All Works</button>
-              </div>
-              <div id="show-less-container" class="view-all-container" style="text-align: center; margin-top: var(--spacing-xl); display: none;">
-                <button id="show-less-btn" class="btn-text">Show Less</button>
-              </div>
-            ` : ''}
           </div>
         </div>
       </section>
 
-      <section id="education" class="section">
+      <section id="experience" class="section">
         <div class="container">
           <div class="section-content-wrapper">
-            <h2 class="section-title">${t.education.title}</h2>
+            <h2 class="section-title">${t.experience.title}</h2>
             <div class="career-list">
-              ${t.education.items.map(item => `
+              ${t.experience.items.map(item => `
                 <div class="career-item">
                   <div class="career-content">
                     <h3 class="career-role">${item.role}</h3>
                     <div class="career-company-info">
                       <span class="career-company">${item.company}</span>
                     </div>
-                    ${item.desc ? `<div class="career-desc">${item.desc}</div>` : ''}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="internship" class="section">
-        <div class="container">
-          <div class="section-content-wrapper">
-            <h2 class="section-title">${t.internship.title}</h2>
-            ${t.internship.desc ? `<p class="subsection-desc">${t.internship.desc}</p>` : ''}
-            <div class="career-list">
-              ${t.internship.items.map(item => `
-                <div class="career-item">
-                  <div class="career-content">
-                    <h3 class="career-role">${item.role}</h3>
-                    <div class="career-company-info">
-                      <span class="career-company">
-                        ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="company-link">${item.company}<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="link-icon"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>` : item.company}
-                      </span>
-                    </div>
                     <div class="career-meta">
                       <span class="career-date">${item.date}</span>
                       <span class="career-separator">·</span>
-                      <span class="career-duration">${item.duration}</span>
-                    </div>
-                    <div class="career-meta">
                       <span class="career-location">${item.location}</span>
-                      <span class="career-separator">·</span>
-                      <span class="career-work-type">${item.workType}</span>
                     </div>
-                    ${item.team ? `<div class="career-team">${item.team}</div>` : ''}
                     ${item.desc ? `<div class="career-desc">${item.desc}</div>` : ''}
                   </div>
                 </div>
@@ -165,12 +126,12 @@ const renderApp = () => {
         </div>
       </section>
 
-      <section id="art" class="section">
+      <section id="research" class="section">
         <div class="container">
           <div class="section-content-wrapper">
-            <h2 class="section-title">${t.art.title}</h2>
+            <h2 class="section-title">${t.research.title}</h2>
             <div class="career-list">
-              ${t.art.items.map(item => `
+              ${t.research.items.map(item => `
                 <div class="career-item">
                   <div class="career-content">
                     <h3 class="career-role">${item.title}</h3>
@@ -182,6 +143,34 @@ const renderApp = () => {
                 </div>
               `).join('')}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="archive" class="section">
+        <div class="container">
+          <div class="section-content-wrapper">
+            <h2 class="section-title">${t.archive.title}</h2>
+            <div class="grid design-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem;">
+              ${t.archive.items.map(item => `
+                <div class="archive-item">
+                  <h3 class="career-role" style="font-size: 1.1rem;">${item.title}</h3>
+                  <div class="career-company-info">
+                    <span class="career-company" style="font-size: 0.9rem;">${item.subtitle}</span>
+                  </div>
+                  ${item.link ? `<a href="${item.link}" class="career-link" style="font-size: 0.85rem; color: var(--accent-color); margin-top: 4px; display: inline-block;">View &rarr;</a>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-content-wrapper">
+            <h2 class="section-title">${t.about.title}</h2>
+            <p class="hero-intro-text" style="font-size: 1.1rem; max-width: 800px;">${t.about.content}</p>
           </div>
         </div>
       </section>
