@@ -30,7 +30,8 @@ body {
   top: 0;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
-  z-index: 100;
+  z-index: 201;
+  /* Ensure above mobile overlay (150) */
   padding: 1.5rem 0;
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s;
@@ -600,8 +601,219 @@ body {
   }
 }
 
+/* About Grid V2 (New Layout) */
+.about-grid-v2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-name {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.about-role {
+  font-size: 1rem;
+  color: var(--secondary-text);
+  font-weight: 400;
+  margin-bottom: 2rem;
+}
+
+.about-bio {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: var(--text-color);
+}
+
+.about-footer-small {
+  font-size: 0.8rem;
+  color: var(--secondary-text);
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.about-image-col {
+  width: 100%;
+}
+
+.about-profile-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* partial grayscale for aesthetic */
+  filter: grayscale(100%);
+}
+
+.about-scene-col {
+  width: 100%;
+  height: 300px;
+  /* specific height for scene */
+  background: #f9f9f9;
+  /* subtle bg for scene container */
+  position: relative;
+}
+
+#about-scene-container {
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .about-grid-v2 {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .about-scene-col {
+    height: 100%;
+    /* Match height of others */
+    min-height: 400px;
+  }
+}
+
+/* Header Layout (Global) */
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  /* Simulating the spacious grid */
+}
+
+/* Language Toggle */
+.lang-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--secondary-text);
+  /* Match reference gray */
+  transition: color 0.2s;
+  padding: 0;
+}
+
+.lang-toggle:hover {
+  color: var(--text-color);
+}
+
+/* Menu Toggle Button (Default Visible) */
+.menu-toggle {
+  display: flex;
+  position: relative;
+  /* Ensure z-index works */
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px;
+  /* Minimal padding */
+  color: var(--text-color);
+  z-index: 200;
+  /* Above overlay */
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+
+/* SVG Rect Animation */
+.menu-toggle rect {
+  transition: transform 0.3s ease-in-out;
+  transform-origin: center;
+  transform-box: fill-box;
+  /* Key fix for rotation origin */
+}
+
+/* Transform to X when open */
+body.menu-open .menu-toggle rect:nth-child(1) {
+  transform: translateY(3px) rotate(45deg);
+}
+
+body.menu-open .menu-toggle rect:nth-child(2) {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+/* Mobile Menu Overlay (Global Base Styles) */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  z-index: 150;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mobile-nav-link {
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.mobile-nav-link:hover {
+  color: var(--secondary-text);
+}
+
+/* State: Menu Open */
+body.menu-open {
+  overflow: hidden;
+  /* Prevent scrolling */
+}
+
+body.menu-open .mobile-menu-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 /* Mobile Adjustments */
 @media (max-width: 768px) {
+  .nav {
+    display: none;
+    /* Hide desktop nav */
+  }
+
+  .menu-toggle {
+    display: flex;
+    /* Show hamburger on mobile */
+  }
+
+  .header-right {
+    gap: 1rem;
+  }
+
   .container {
     padding: 0 1.25rem;
   }
@@ -620,8 +832,9 @@ body {
     padding: 1rem 0;
   }
 
-  .nav-list {
-    gap: 1rem;
+  .logo {
+    font-size: 1rem;
+    margin-right: 0.5rem;
   }
 
   /* Typography */
@@ -631,7 +844,6 @@ body {
 
   .project-title-large {
     font-size: 13vw;
-    /* Responsive font size for long titles */
     margin-bottom: 2rem;
   }
 
@@ -650,7 +862,7 @@ body {
     flex-direction: column;
   }
 
-  /* Exp/Edu Spacing override if needed */
+  /* Exp/Edu Spacing override */
   .experience-list .exp-item {
     gap: 0.25rem;
   }
@@ -668,7 +880,6 @@ body {
   /* Meta Grid */
   .project-meta-grid {
     grid-template-columns: 1fr 1fr;
-    /* 2 columns on mobile */
     gap: 1.5rem;
   }
 

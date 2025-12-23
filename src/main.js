@@ -18,16 +18,24 @@ const renderHeader = (t) => `
     <header class="header">
         <div class="container header-content">
             <a href="#" class="logo" data-link="work">Chang Hyun Park</a>
-            <nav class="nav">
-                <ul class="nav-list">
-                    <li><a href="#" class="nav-link ${state.view === 'about' ? 'active' : ''}" data-link="about">About</a></li>
-                    <li><a href="#" class="nav-link ${state.view === 'work' || state.view === 'works' ? 'active' : ''}" data-link="work">Work</a></li>
-                    <li><a href="#" class="nav-link ${state.view === 'notwork' ? 'active' : ''}" data-link="notwork">Not Work</a></li>
-                </ul>
-            </nav>
-            <button class="lang-toggle" aria-label="Toggle Language">
-                ${state.lang === 'en' ? 'KO' : 'EN'}
-            </button>
+            <div class="header-right">
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#" class="nav-link ${state.view === 'work' || state.view === 'works' ? 'active' : ''}" data-link="work">Work</a></li>
+                        <li><a href="#" class="nav-link ${state.view === 'notwork' ? 'active' : ''}" data-link="notwork">Not Work</a></li>
+                        <li><a href="#" class="nav-link ${state.view === 'about' ? 'active' : ''}" data-link="about">About</a></li>
+                    </ul>
+                </nav>
+                <button class="lang-toggle" aria-label="Toggle Language">
+                    ${state.lang === 'en' ? 'KO' : 'EN'}
+                </button>
+                <button class="menu-toggle" aria-label="Toggle Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="8.25" width="18" height="1.5" rx="0.75" fill="currentColor"/>
+                        <rect x="3" y="14.25" width="18" height="1.5" rx="0.75" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 `;
@@ -163,14 +171,27 @@ const views = {
     about: (t) => `
         <section class="section fade-in">
             <div class="container">
-                <div class="about-content about-grid">
-                    <div id="about-scene-container" style="width: 100%; height: 400px;"></div>
-                    <div>
-                        <h2 class="section-title">${t.about.title}</h2>
-                        <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">${t.about.content}</p>
-                        <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
-                            <p style="font-size: 0.9rem; color: var(--secondary-text);">${t.footer}</p>
+                <div class="about-grid-v2">
+                    <!-- Column 1: Text -->
+                    <div class="about-text-col">
+                        <h2 class="about-name">${t.hero.title}</h2>
+                        <h3 class="about-role">${t.hero.subtitle}</h3>
+                        <div class="about-bio">
+                            ${t.about.content}
                         </div>
+                        <div class="about-footer-small">
+                            ${t.footer}
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Image -->
+                    <div class="about-image-col">
+                        <img src="/profile.jpg" alt="Profile" class="about-profile-img" />
+                    </div>
+
+                    <!-- Column 3: Scene -->
+                    <div class="about-scene-col">
+                        <div id="about-scene-container"></div>
                     </div>
                 </div>
             </div>
@@ -190,6 +211,15 @@ const render = () => {
 
     app.innerHTML = `
         ${renderHeader(t)}
+        <div class="mobile-menu-overlay">
+            <nav class="mobile-nav">
+                <ul class="mobile-nav-list">
+                    <li><a href="#" class="mobile-nav-link" data-link="work">Work</a></li>
+                    <li><a href="#" class="mobile-nav-link" data-link="notwork">Not Work</a></li>
+                    <li><a href="#" class="mobile-nav-link" data-link="about">About</a></li>
+                </ul>
+            </nav>
+        </div>
         <main class="main-content">
             ${views[state.view](t)}
         </main>
@@ -208,6 +238,10 @@ const render = () => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const view = e.currentTarget.dataset.link;
+
+            // Close mobile menu if open
+            document.body.classList.remove('menu-open');
+
             if (view && views[view]) {
                 navigateTo(view);
             }
@@ -219,6 +253,14 @@ const render = () => {
         state.lang = state.lang === 'en' ? 'ko' : 'en';
         render();
     });
+
+    // Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            document.body.classList.toggle('menu-open');
+        });
+    }
 };
 
 // Navigation
