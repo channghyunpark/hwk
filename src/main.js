@@ -1,224 +1,260 @@
 import { content } from './data/portfolio.js';
-import './style.css'
+import { initAboutScene } from './about-scene.js';
+import './style.css';
 
 const app = document.querySelector('#app');
 
-let currentLang = 'en';
-let currentTheme = localStorage.getItem('theme') || 'dark';
+// State
+const state = {
+    lang: 'en',
+    view: 'work', // work, works, notwork, about
+    workMode: 'featured' // featured, all
+};
 
-// Apply initial theme
-document.documentElement.setAttribute('data-theme', currentTheme);
+let cleanupScene = null;
 
+// Components
 const renderHeader = (t) => `
-  <header class="header">
-    <div class="container header-content">
-      <a href="#" class="logo">Chang Hyun Park</a>
-      <div class="nav-wrapper">
-        <nav class="nav">
-          <ul class="nav-list">
-            <li><a href="#work" class="nav-link">${t.nav.work}</a></li>
-            <li><a href="#experience" class="nav-link">${t.nav.experience}</a></li>
-            <li><a href="#research" class="nav-link">${t.nav.research}</a></li>
-            <li><a href="#archive" class="nav-link">${t.nav.archive}</a></li>
-            <li><a href="#about" class="nav-link">${t.nav.about}</a></li>
-          </ul>
-        </nav>
-        <div class="controls" style="display: flex; gap: 1rem; align-items: center;">
-            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
-              ${currentTheme === 'dark'
-    ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
-    : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
-  }
-            </button>
-            <button id="lang-toggle" class="lang-toggle">
-              <span class="${currentLang === 'ko' ? 'active' : ''}">한글</span> / <span class="${currentLang === 'en' ? 'active' : ''}">ENG</span>
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo" data-link="work">Chang Hyun Park</a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-link ${state.view === 'about' ? 'active' : ''}" data-link="about">About</a></li>
+                    <li><a href="#" class="nav-link ${state.view === 'work' || state.view === 'works' ? 'active' : ''}" data-link="work">Work</a></li>
+                    <li><a href="#" class="nav-link ${state.view === 'notwork' ? 'active' : ''}" data-link="notwork">Not Work</a></li>
+                </ul>
+            </nav>
+            <button class="lang-toggle" aria-label="Toggle Language">
+                ${state.lang === 'en' ? 'KO' : 'EN'}
             </button>
         </div>
-      </div>
-    </div>
-  </header>
+    </header>
 `;
 
 const renderProjectCard = (project) => {
-  const thumbnailContent = project.image
-    ? `<img src="${project.image}" alt="${project.title}" class="thumbnail-image" />`
-    : `<div class="thumbnail placeholder"><span>Coming Soon</span></div>`;
+    const thumbnailContent = project.image
+        ? `<div class="card-image-wrapper"><img src="${project.image}" alt="${project.title}" class="card-image" /></div>`
+        : `<div class="card-image-wrapper placeholder"><span>${project.title}</span></div>`;
 
-  const cardContent = `
-    <div class="thumbnail-wrapper">
-      ${thumbnailContent}
-    </div>
-    <div class="project-info">
-      <h4 class="project-title">${project.title}</h4>
-      <div class="tags">
-        ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-      </div>
-    </div>
-  `;
-
-  if (project.link) {
-    const isExternal = project.link.startsWith('http');
-    const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
-    return `<a href="${project.link}" class="project-card clickable" ${targetAttr}>${cardContent}</a>`;
-  }
-
-  return `<div class="project-card">${cardContent}</div>`;
+    return `
+        <a href="${project.link}" class="project-card">
+            ${thumbnailContent}
+            <div class="card-info">
+                <h3 class="card-title">${project.title}</h3>
+                <div class="card-tags">
+                    ${project.tags.map(tag => `<span>${tag}</span>`).join(' / ')}
+                </div>
+            </div>
+        </a>
+    `;
 };
 
-const renderHero = (t) => `
-  <section id="hero" class="section hero">
-    <div class="container hero-content">
-      <div class="hero-profile-left">
-        <div class="profile-image-container">
-          <img src="/profile.jpg" alt="Profile" class="profile-image" />
-        </div>
-        <h1 class="hero-title">${t.hero.title}</h1>
-      </div>
-      <div class="hero-intro-right">
-        <p class="hero-intro-text">${t.hero.intro}</p>
-      </div>
-    </div>
-  </section>
+const renderLargeProjectCard = (project) => {
+    const thumbnailContent = project.image
+        ? `<div class="card-image-wrapper-large"><img src="${project.image}" alt="${project.title}" class="card-image-large" /></div>`
+        : `<div class="card-image-wrapper-large placeholder"><span>${project.title}</span></div>`;
+
+    return `
+        <a href="${project.link}" class="project-card-large">
+            ${thumbnailContent}
+            <div class="card-info-large">
+                <h3 class="card-title-large">${project.title}</h3>
+                <div class="card-tags-large">
+                    ${project.tags.map(tag => `<span>${tag}</span>`).join(' / ')}
+                </div>
+            </div>
+        </a>
+    `;
+};
+
+const renderListItem = (item) => `
+    <a href="${item.link}" class="list-item" target="_blank">
+        <span class="list-item-title">${item.title}</span>
+        <span class="list-item-subtitle">${item.subtitle || ''}</span>
+    </a>
 `;
 
-const renderApp = () => {
-  const t = content[currentLang];
-
-  app.innerHTML = `
-    ${renderHeader(t)}
-    ${renderHero(t)}
-    <main>
-      <section id="work" class="section">
-        <div class="container">
-          <div class="section-content-wrapper full-width">
-            <h2 class="section-title">${t.work.title}</h2>
-            <div class="grid design-grid">
-            <div class="grid design-grid">
-              ${t.work.items.map(renderProjectCard).join('')}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section">
-        <div class="container">
-          <div class="section-content-wrapper">
-            <h2 class="section-title">${t.experience.title}</h2>
-            <div class="career-list">
-              ${t.experience.items.map(item => `
-                <div class="career-item">
-                  <div class="career-content">
-                    <h3 class="career-role">${item.role}</h3>
-                    <div class="career-company-info">
-                      <span class="career-company">${item.company}</span>
-                    </div>
-                    <div class="career-meta">
-                      <span class="career-date">${item.date}</span>
-                      <span class="career-separator">·</span>
-                      <span class="career-location">${item.location}</span>
-                    </div>
-                    ${item.desc ? `<div class="career-desc">${item.desc}</div>` : ''}
-                  </div>
+// Views
+const views = {
+    work: (t) => `
+        <section class="section fade-in">
+            <div class="container">
+                <!-- Selected Works -->
+                <h2 class="section-title">${t.work.title}</h2>
+                <div class="project-grid">
+                    ${t.work.items.slice(0, 4).map(renderProjectCard).join('')}
                 </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      </section>
+                
+                <!-- View All Button -->
+                <div class="section-spacer-medium" style="display: flex; justify-content: center;">
+                    <button class="view-all-btn" data-link="works">
+                        View All Works
+                    </button>
+                </div>
 
-      <section id="research" class="section">
-        <div class="container">
-          <div class="section-content-wrapper">
-            <h2 class="section-title">${t.research.title}</h2>
-            <div class="career-list">
-              ${t.research.items.map(item => `
-                <div class="career-item">
-                  <div class="career-content">
-                    <h3 class="career-role">${item.title}</h3>
-                    <div class="career-company-info">
-                      <span class="career-company">${item.subtitle}</span>
+                <!-- Research & Experiments -->
+                <div class="section-spacer-large">
+                    <h2 class="section-title">${t.research.title}</h2>
+                    <div class="simple-list">
+                        ${t.research.items.map(renderListItem).join('')}
                     </div>
-                    ${item.link ? `<a href="${item.link}" class="career-link" style="font-size: 0.9rem; color: var(--accent-color); margin-top: 4px; display: inline-block;">View Project &rarr;</a>` : ''}
-                  </div>
                 </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section id="archive" class="section">
-        <div class="container">
-          <div class="section-content-wrapper">
-            <h2 class="section-title">${t.archive.title}</h2>
-            <div class="grid design-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem;">
-              ${t.archive.items.map(item => `
-                <div class="archive-item">
-                  <h3 class="career-role" style="font-size: 1.1rem;">${item.title}</h3>
-                  <div class="career-company-info">
-                    <span class="career-company" style="font-size: 0.9rem;">${item.subtitle}</span>
-                  </div>
-                  ${item.link ? `<a href="${item.link}" class="career-link" style="font-size: 0.85rem; color: var(--accent-color); margin-top: 4px; display: inline-block;">View &rarr;</a>` : ''}
+                <!-- Experience & Education -->
+                <div class="section-spacer-large">
+                    <div class="split-layout">
+                        <div>
+                            <h2 class="section-title">${t.experience.title}</h2>
+                            <div class="experience-list">
+                                ${t.experience.items.map(item => `
+                                    <div class="exp-item">
+                                        <span class="exp-role">${item.role}</span>
+                                        <span class="exp-company">
+                                            ${item.link
+            ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="exp-link">${item.company}<svg class="external-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>`
+            : item.company}
+                                        </span>
+                                        <span class="exp-desc" style="grid-column: 1 / -1; font-size: 0.9rem; color: var(--secondary-text); margin-top: 0.25rem;">${item.desc || ''}</span>
+                                        <span class="exp-date">${item.date || ''}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div style="margin-top: 10rem;">
+                            <h2 class="section-title">${t.education.title}</h2>
+                            <div class="experience-list">
+                                ${t.education.items.map(item => `
+                                    <div class="exp-item">
+                                        <span class="exp-role">${item.role}</span>
+                                        <span class="exp-company">${item.company}</span>
+                                        <span class="exp-desc" style="grid-column: 1 / -1; font-size: 0.9rem; color: var(--secondary-text); margin-top: 0.25rem;">${item.desc || ''}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              `).join('')}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" class="section">
-        <div class="container">
-          <div class="section-content-wrapper">
-            <h2 class="section-title">${t.about.title}</h2>
-            <p class="hero-intro-text" style="font-size: 1.1rem; max-width: 800px;">${t.about.content}</p>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <div class="container">
-          <p>${t.footer}</p>
-        </div>
-      </footer>
-    </main>
-  `;
-
-  // Language Toggle
-  document.getElementById('lang-toggle').addEventListener('click', () => {
-    currentLang = currentLang === 'en' ? 'ko' : 'en';
-    renderApp();
-  });
-
-  // Theme Toggle
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    localStorage.setItem('theme', currentTheme);
-    renderApp(); // Re-render to update icon
-  });
-
-  // View All / Show Less Toggle
-  const viewAllBtn = document.getElementById('view-all-btn');
-  const showLessBtn = document.getElementById('show-less-btn');
-  const otherWorksDiv = document.getElementById('other-works');
-  const viewAllContainer = document.getElementById('view-all-container');
-  const showLessContainer = document.getElementById('show-less-container');
-
-  if (viewAllBtn && otherWorksDiv && viewAllContainer && showLessContainer) {
-    viewAllBtn.addEventListener('click', () => {
-      otherWorksDiv.style.display = 'grid';
-      viewAllContainer.style.display = 'none';
-      showLessContainer.style.display = 'block';
-    });
-
-    showLessBtn.addEventListener('click', () => {
-      otherWorksDiv.style.display = 'none';
-      viewAllContainer.style.display = 'block';
-      showLessContainer.style.display = 'none';
-      // Optional: Scroll back to the work section title to maintain context
-      document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
-    });
-  }
+        </section>
+    `,
+    works: (t) => `
+        <section class="section fade-in">
+            <div class="container">
+                <div style="margin-bottom: 2rem;">
+                    <button class="nav-back" data-link="work">Back to Home</button>
+                </div>
+                <h2 class="section-title">All Works</h2>
+                <div class="project-list-large">
+                    ${t.work.items.map(renderLargeProjectCard).join('')}
+                </div>
+            </div>
+        </section>
+    `,
+    notwork: (t) => `
+        <section class="section fade-in">
+            <div class="container">
+                <div class="project-grid">
+                    ${t.notwork.items.map(renderProjectCard).join('')}
+                </div>
+            </div>
+        </section>
+    `,
+    about: (t) => `
+        <section class="section fade-in">
+            <div class="container">
+                <div class="about-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                    <div id="about-scene-container" style="width: 100%; height: 400px;"></div>
+                    <div>
+                        <h2 class="section-title">${t.about.title}</h2>
+                        <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">${t.about.content}</p>
+                        <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                            <p style="font-size: 0.9rem; color: var(--secondary-text);">${t.footer}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    `
 };
 
-renderApp();
+// Main Render
+const render = () => {
+    // Cleanup previous scene if exists
+    if (cleanupScene) {
+        cleanupScene();
+        cleanupScene = null;
+    }
+
+    const t = content[state.lang];
+
+    app.innerHTML = `
+        ${renderHeader(t)}
+        <main class="main-content">
+            ${views[state.view](t)}
+        </main>
+    `;
+
+    // Initialize 3D Scene if in About view
+    if (state.view === 'about') {
+        const container = document.getElementById('about-scene-container');
+        if (container) {
+            cleanupScene = initAboutScene(container);
+        }
+    }
+
+    // Attach Events
+    document.querySelectorAll('a[data-link], button[data-link]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const view = e.currentTarget.dataset.link;
+            if (view && views[view]) {
+                navigateTo(view);
+            }
+        });
+    });
+
+    // Language Toggle
+    document.querySelector('.lang-toggle').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ko' : 'en';
+        render();
+    });
+};
+
+// Navigation
+const navigateTo = (view) => {
+    state.view = view;
+    const url = new URL(window.location);
+    url.searchParams.set('view', view);
+    window.history.pushState({ view }, '', url);
+    render();
+    window.scrollTo(0, 0);
+};
+
+const handleRoute = () => {
+    const url = new URL(window.location);
+    const view = url.searchParams.get('view');
+    if (view && views[view]) {
+        state.view = view;
+    } else {
+        // Default view
+        state.view = 'work';
+        const newUrl = new URL(window.location);
+        newUrl.searchParams.set('view', 'work');
+        window.history.replaceState({ view: 'work' }, '', newUrl);
+    }
+    render();
+};
+
+// Handle browser back/forward buttons
+window.addEventListener('popstate', (event) => {
+    if (event.state && event.state.view) {
+        state.view = event.state.view;
+        render();
+    } else {
+        handleRoute();
+    }
+});
+
+// Initialize
+handleRoute();
