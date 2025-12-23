@@ -31,7 +31,7 @@ export const content = {
             items: [
                 { title: 'Artifit', tags: ['System Design', 'Physical Computing', 'Behavioral Input'], image: '/artifit.png', link: '/project/?id=artifit', featured: true },
                 { title: 'Lamp Scale', tags: ['Behavioral Baseline', 'Interaction Device'], image: '/lampscale.png', link: '/project/?id=lampscale', featured: true },
-                { title: 'Catalyze', tags: ['Decision-Making Interface', 'Finance Strategy'], link: '/project/?id=finance-ux', image: '/cat.png', featured: true },
+                { title: 'Catalyze', tags: ['Decision-Making Interface', 'Finance Strategy'], link: '/project/?id=finance-ux', image: '/cathero.png', featured: true },
                 { title: 'Attune', tags: ['Sensory Interface', 'Narrative Structure'], image: '/attune.jpg', link: '/project/?id=attune', featured: true },
                 { title: 'Graduation Thesis', tags: ['Design Research'], image: '/gemini.png', link: '/project/?id=thesis' },
                 { title: 'RRCC', tags: ['Prototyping'], image: '/rrcc.jpg', link: '/project/?id=rrcc' },
@@ -121,7 +121,7 @@ export const content = {
             items: [
                 { title: 'Artifit', tags: ['시스템 디자인', '피지컬 컴퓨팅', '행동 입력'], image: '/artifit.png', link: '/project/?id=artifit', featured: true },
                 { title: 'Lamp Scale', tags: ['행동 기준선', '인터랙션 디바이스'], image: '/lampscale.png', link: '/project/?id=lampscale', featured: true },
-                { title: 'Catalyze', tags: ['의사결정 인터페이스', '금융 전략'], link: '/project/?id=finance-ux', image: '/cat.png', featured: true },
+                { title: 'Catalyze', tags: ['의사결정 인터페이스', '금융 전략'], link: '/project/?id=finance-ux', image: '/cathero.png', featured: true },
                 { title: 'Attune', tags: ['감각 인터페이스', '서사 구조'], image: '/attune.jpg', link: '/project/?id=attune', featured: true },
                 { title: 'Graduation Thesis', tags: ['디자인 리서치'], image: '/gemini.png', link: '/project/?id=thesis' },
                 { title: 'RRCC', tags: ['프로토타이핑'], image: '/rrcc.jpg', link: '/project/?id=rrcc' },
