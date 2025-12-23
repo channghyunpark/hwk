@@ -163,7 +163,7 @@ const views = {
     about: (t) => `
         <section class="section fade-in">
             <div class="container">
-                <div class="about-content" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div class="about-content about-grid">
                     <div id="about-scene-container" style="width: 100%; height: 400px;"></div>
                     <div>
                         <h2 class="section-title">${t.about.title}</h2>

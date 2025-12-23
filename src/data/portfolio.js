@@ -135,20 +135,27 @@ export const content = {
             title: '경력',
             items: [
                 {
-                    role: '전략 컨설팅 인턴',
-                    company: 'Kearney',
-                    desc: '모호한 시장 시스템을 의사결정 가능한 구조로 프레임워크화.<br/>금융, 모빌리티 등 복잡한 도메인을 분석하여 전략적 인사이트 도출.',
-                    date: '2022.07 - 2022.09',
-                    location: '서울',
-                    link: 'https://www.kearney.co.kr/'
-                },
-                {
                     role: '학부 연구원',
-                    company: 'CIDR Lab (KAIST)',
-                    desc: '다학제 팀과 협력하여 피지컬-디지털 시스템 설계.<br/>인간 행동 데이터를 구조화하여 디자인 인풋으로 변환.',
+                    company: 'CIDR Lab',
+                    desc: 'AI 에이전트 시스템을 활용한 고객 분석 산학 협력 프로젝트 참여 및 논문 작성.<br/>서비스 디자인, UX, 비즈니스 관점을 통합한 피지컬 컴퓨팅 프로토타입 기반의 AI 에이전트 시스템 설계 및 개발.',
                     date: '2025.06 - 현재',
                     location: '대전',
                     link: 'https://cidr.kaist.ac.kr/'
+                },
+                {
+                    role: '인턴, PM',
+                    company: 'ArtForYou (널 위한 문화예술)',
+                    desc: '성곡미술관 예술 프로그램 기획 총괄 및 티켓 플랫폼 UI/UX 관리.<br/>문화 예술 관계자와의 협업을 통해 고객 접점 확대.',
+                    date: '2024.06 - 2024.08',
+                    location: '서울'
+                },
+                {
+                    role: '전략 컨설팅 인턴',
+                    company: 'Kearney',
+                    desc: 'Android Automotive 도입 요인 및 Tier 1 IVI 전략 분석.<br/>기술 및 시장 분석을 통해 ADAS 및 데이터 생태계에서의 OEM/ICT 역학 관계 예측.',
+                    date: '2022.07 - 2022.09',
+                    location: '서울',
+                    link: 'https://www.kearney.co.kr/'
                 }
             ]
         },

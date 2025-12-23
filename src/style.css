@@ -584,3 +584,109 @@ body {
   font-size: 1rem;
   color: var(--secondary-text);
 }
+
+/* About Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .section-spacer-large {
+    margin-top: 6rem;
+    padding-top: 2rem;
+  }
+
+  .section-spacer-medium {
+    margin-top: 4rem;
+  }
+
+  /* Header */
+  .header {
+    padding: 1rem 0;
+  }
+
+  .nav-list {
+    gap: 1rem;
+  }
+
+  /* Typography */
+  :root {
+    --font-size-base: 14px;
+  }
+
+  .project-title-large {
+    font-size: 13vw;
+    /* Responsive font size for long titles */
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .subsection-title {
+    margin-top: 2rem;
+  }
+
+  /* Split layout to stack */
+  .split-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Exp/Edu Spacing override if needed */
+  .experience-list .exp-item {
+    gap: 0.25rem;
+  }
+
+  .exp-date {
+    font-size: 0.8rem;
+  }
+
+  /* Large List Spacing */
+  .project-list-large {
+    gap: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  /* Meta Grid */
+  .project-meta-grid {
+    grid-template-columns: 1fr 1fr;
+    /* 2 columns on mobile */
+    gap: 1.5rem;
+  }
+
+  /* Content Block Spacing */
+  .content-block {
+    margin-bottom: 3rem;
+  }
+
+  .text-block p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .project-footer {
+    padding: 4rem 0 6rem;
+  }
+
+  .btn-link-large {
+    font-size: 1.5rem;
+  }
+}
