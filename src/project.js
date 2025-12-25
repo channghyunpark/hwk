@@ -1,4 +1,5 @@
 import { projectData } from './data/projects.js';
+import { content } from './data/portfolio.js';
 import './style.css';
 
 const app = document.querySelector('#project-app');
@@ -37,17 +38,19 @@ const renderHero = (t) => `
 `;
 
 const renderContent = (sections) => {
-  return sections.map(section => {
-    if (section.type === 'text') {
-      return `
+    return sections.map(section => {
+        if (section.type === 'text') {
+            return `
                 <section class="content-block text-block">
-                    <div class="container text-container">
-                        <p>${section.content}</p>
+                    <div class="container">
+                        <div class="text-content-wrapper">
+                            <p>${section.content}</p>
+                        </div>
                     </div>
                 </section>
             `;
-    } else if (section.type === 'image') {
-      return `
+        } else if (section.type === 'image') {
+            return `
                 <section class="content-block image-block">
                     <div class="container full-width-container">
                         <img src="${section.src}" alt="Project Image" loading="lazy" />
@@ -55,8 +58,8 @@ const renderContent = (sections) => {
                     </div>
                 </section>
             `;
-    } else if (section.type === 'embed') {
-      return `
+        } else if (section.type === 'embed') {
+            return `
                 <section class="content-block embed-block">
                     <div class="container full-width-container">
                         <div class="embed-wrapper">
@@ -65,27 +68,41 @@ const renderContent = (sections) => {
                     </div>
                 </section>
             `;
-    }
-    return '';
-  }).join('');
+        }
+        return '';
+    }).join('');
 };
 
 const renderProject = () => {
-  const data = projectData[projectId];
+    const data = projectData[projectId];
 
-  if (!data) {
-    app.innerHTML = `
+    if (!data) {
+        app.innerHTML = `
             <div class="container" style="padding-top: 10rem; text-align: center;">
                 <h1>Project not found</h1>
                 <a href="/" class="btn-link">Back to Home</a>
             </div>
         `;
-    return;
-  }
+        return;
+    }
 
-  const t = data[lang];
+    const t = data[lang];
 
-  app.innerHTML = `
+    // Find next project
+    // We look in content[lang].work.items
+    // item.link looks like '/project/?id=artifit'
+    // We need to match 'artifit' with projectId
+    const workItems = content[lang].work.items;
+    const currentIndex = workItems.findIndex(item => item.link.includes(`id=${projectId}`));
+
+    let nextLink = '/';
+    // If found and not only one item
+    if (currentIndex !== -1 && workItems.length > 1) {
+        const nextIndex = (currentIndex + 1) % workItems.length;
+        nextLink = workItems[nextIndex].link;
+    }
+
+    app.innerHTML = `
         <nav class="global-nav">
             <div class="container">
                 <a href="/" class="nav-back">Back</a>
@@ -97,7 +114,7 @@ const renderProject = () => {
         </main>
         <footer class="project-footer">
             <div class="container">
-                <a href="/" class="btn-link-large">Next Project &rarr;</a>
+                <a href="${nextLink}" class="btn-link-next">Next Project &rarr;</a>
             </div>
         </footer>
     `;

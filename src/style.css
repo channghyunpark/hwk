@@ -411,9 +411,12 @@ body {
 
 .full-width-container {
   width: 100%;
-  max-width: 100%;
-  padding: 0;
-  /* Full bleed */
+  max-width: 1200px;
+  /* Constrain width */
+  margin: 0 auto;
+  /* Center */
+  padding: 0 2rem;
+  /* Add side padding */
 }
 
 .image-block img {
@@ -798,6 +801,118 @@ body.menu-open .mobile-menu-overlay {
   pointer-events: auto;
 }
 
+/* Split Screen Layout (Not Work) */
+.split-screen-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100vh - 80px);
+  /* Approximate header height */
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .split-screen-container {
+    flex-direction: row;
+  }
+}
+
+.split-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-color);
+  /* Text black on white/transparent scene */
+  overflow: hidden;
+  transition: flex 0.4s ease, color 0.4s ease;
+  /* Animate text color */
+  background: #ffffff;
+  /* White background */
+  border-right: 1px solid var(--border-color);
+}
+
+.split-item:last-child {
+  border-right: none;
+}
+
+.split-item::after {
+  /* Separator line for mobile if needed, or desktop border handles it */
+  content: '';
+}
+
+.split-item-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  /* Let clicks pass */
+}
+
+/* Make canvas fill container */
+.split-item-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.split-item-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  opacity: 1;
+  /* Always visible now, since scene is subtle */
+  transform: translateY(0);
+  transition: transform 0.4s ease;
+  pointer-events: none;
+}
+
+/* Hover Effects */
+.split-item:hover {
+  flex: 1.2;
+  color: #ffffff;
+  /* Text turns white on hover */
+}
+
+.split-item:hover .split-item-content {
+  transform: scale(1.05);
+}
+
+.split-item-title {
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+
+.split-item-role {
+  font-size: 1.2rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+.split-item-tags span {
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+}
+
+/* Ensure mobile shows content always or differently */
+@media (max-width: 767px) {
+  .split-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .split-item:hover {
+    flex: 1;
+    /* No flex expansion on mobile */
+  }
+}
+
 /* Mobile Adjustments */
 @media (max-width: 768px) {
   .nav {
@@ -899,5 +1014,82 @@ body.menu-open .mobile-menu-overlay {
 
   .btn-link-large {
     font-size: 1.5rem;
+  }
+}
+
+/* Next Project Button matched to Back Button */
+.btn-link-next {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 400;
+  font-size: 0.9rem;
+  /* Match nav-back */
+  border-bottom: none;
+  /* No underline */
+  transition: opacity 0.3s ease;
+}
+
+.btn-link-next:hover {
+  opacity: 0.6;
+  /* Simple fade on hover instead of underline */
+}
+
+/* About Section Redesign */
+.about-split-layout {
+  display: flex;
+  flex-direction: column-reverse;
+  /* Stack cleanly on mobile */
+  gap: 3rem;
+}
+
+.about-left-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-scene-wrapper {
+  width: 100%;
+  height: 300px;
+  /* Fixed height for the cube area */
+  background: #ffffff;
+  /* White background as requested */
+  margin-bottom: 2rem;
+}
+
+#about-scene-container {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.about-text-content {
+  /* No specific styles needed */
+}
+
+.about-right-col {
+  width: 100%;
+}
+
+.about-profile-img {
+  width: 100%;
+  height: 100%;
+  /* Stretch to match column height */
+  display: block;
+  object-fit: cover;
+  /* Maintain aspect ratio */
+  /* Maintain aspect ratio */
+  object-position: center 50%;
+  /* Focus on the center, cropping top ceiling */
+  border-radius: 4px;
+  /* Tidy corners */
+}
+
+@media (min-width: 900px) {
+  .about-split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: stretch;
+    /* Stretch columns to equal height */
   }
 }

@@ -1,11 +1,18 @@
 import * as THREE from 'three';
 
-export function initAboutScene(container) {
+export function initAboutScene(container, options = {}) {
     if (!container) return;
+
+    const {
+        color1 = 0x3b82f6, // Default Blue
+        color2 = 0x1e1b4b,  // Default Indigo
+        enableFill = true,
+        interactionMode = 'breathing' // 'breathing' | 'hover'
+    } = options;
 
     // Scene setup
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xffffff); // White background
+    scene.background = null; // Transparent background
 
     // Camera
     const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
@@ -17,46 +24,58 @@ export function initAboutScene(container) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
-    // Cube
-    // Cube
+    // Cube Group
+    const cubeGroup = new THREE.Group();
+    // Randomize initial rotation for disconnected feel
+    cubeGroup.rotation.x = Math.random() * Math.PI * 2;
+    cubeGroup.rotation.y = Math.random() * Math.PI * 2;
+
     const geometry = new THREE.BoxGeometry(2, 2, 2);
 
-    // Gradient Shader Material
-    const material = new THREE.ShaderMaterial({
-        transparent: true,
-        uniforms: {
-            uOpacity: { value: 0.0 },
-            uColor1: { value: new THREE.Color(0x3b82f6) }, // Blue
-            uColor2: { value: new THREE.Color(0x1e1b4b) }  // Indigo/Dark Navy
-        },
-        vertexShader: `
-            varying vec2 vUv;
-            void main() {
-                vUv = uv;
-                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }
-        `,
-        fragmentShader: `
-            uniform float uOpacity;
-            uniform vec3 uColor1;
-            uniform vec3 uColor2;
-            varying vec2 vUv;
-            void main() {
-                // Diagonal gradient
-                float pct = (vUv.x + vUv.y) * 0.5;
-                vec3 finalColor = mix(uColor1, uColor2, pct);
-                gl_FragColor = vec4(finalColor, uOpacity);
-            }
-        `
-    });
+    // Hover State
+    let isHovered = false;
+    let currentOpacity = 0;
 
+    // Fill (Optional)
+    let material;
+    if (enableFill || interactionMode === 'hover') {
+        material = new THREE.ShaderMaterial({
+            transparent: true,
+            uniforms: {
+                uOpacity: { value: 0.0 },
+                uColor1: { value: new THREE.Color(color1) },
+                uColor2: { value: new THREE.Color(color2) }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform float uOpacity;
+                uniform vec3 uColor1;
+                uniform vec3 uColor2;
+                varying vec2 vUv;
+                void main() {
+                    // Diagonal gradient
+                    float pct = (vUv.x + vUv.y) * 0.5;
+                    vec3 finalColor = mix(uColor1, uColor2, pct);
+                    gl_FragColor = vec4(finalColor, uOpacity);
+                }
+            `
+        });
+        const cubeMesh = new THREE.Mesh(geometry, material);
+        cubeGroup.add(cubeMesh);
+    }
+
+    // Edges
+    // Always black as requested
+    const edgeColor = 0x000000;
     const edges = new THREE.EdgesGeometry(geometry);
-    const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x000000 })); // Black edges
+    const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: edgeColor }));
 
-    const cubeGroup = new THREE.Group();
-    const cubeMesh = new THREE.Mesh(geometry, material);
-
-    cubeGroup.add(cubeMesh);
     cubeGroup.add(line);
     scene.add(cubeGroup);
 
@@ -69,37 +88,38 @@ export function initAboutScene(container) {
         cubeGroup.rotation.x += 0.005;
         cubeGroup.rotation.y += 0.005;
 
-        // Custom Timing Cycle
-        const now = Date.now();
-        const cycleDuration = 11000; // Total cycle length (ms) = 2000(in) + 3500(hold) + 2000(out) + 3500(wait)
-        const t = now % cycleDuration;
+        // Opacity Logic
+        if (material) {
+            if (interactionMode === 'hover') {
+                // Hover Logic: Lerp to target opacity
+                const targetOpacity = isHovered ? 0.9 : 0.0;
+                currentOpacity += (targetOpacity - currentOpacity) * 0.1;
+                material.uniforms.uOpacity.value = currentOpacity;
+            } else if (enableFill) {
+                // Breathing Logic
+                const now = Date.now();
+                const cycleDuration = 11000;
+                const t = now % cycleDuration;
+                const fadeIn = 2000;
+                const hold = 3500;
+                const fadeOut = 2000;
 
-        const fadeIn = 2000;
-        const hold = 3500;
-        const fadeOut = 2000;
-        // The remaining 3500ms is "wait" (empty)
-
-        let newOpacity = 0;
-
-        if (t < fadeIn) {
-            // Fading In
-            // smoothstep-like curve: t * t * (3 - 2 * t)
-            const p = t / fadeIn;
-            newOpacity = (p * p * (3 - 2 * p)) * 0.9;
-        } else if (t < fadeIn + hold) {
-            // Holding
-            newOpacity = 0.9;
-        } else if (t < fadeIn + hold + fadeOut) {
-            // Fading Out
-            const p = (t - (fadeIn + hold)) / fadeOut;
-            const revP = 1 - p;
-            newOpacity = (revP * revP * (3 - 2 * revP)) * 0.9;
-        } else {
-            // Waiting
-            newOpacity = 0;
+                let newOpacity = 0;
+                if (t < fadeIn) {
+                    const p = t / fadeIn;
+                    newOpacity = (p * p * (3 - 2 * p)) * 0.9;
+                } else if (t < fadeIn + hold) {
+                    newOpacity = 0.9;
+                } else if (t < fadeIn + hold + fadeOut) {
+                    const p = (t - (fadeIn + hold)) / fadeOut;
+                    const revP = 1 - p;
+                    newOpacity = (revP * revP * (3 - 2 * revP)) * 0.9;
+                } else {
+                    newOpacity = 0;
+                }
+                material.uniforms.uOpacity.value = newOpacity;
+            }
         }
-
-        material.uniforms.uOpacity.value = newOpacity;
 
         renderer.render(scene, camera);
     };
@@ -116,17 +136,22 @@ export function initAboutScene(container) {
 
     window.addEventListener('resize', handleResize);
 
-    // Cleanup function
-    return () => {
+    const cleanup = () => {
         window.removeEventListener('resize', handleResize);
         cancelAnimationFrame(animationId);
         renderer.dispose();
         geometry.dispose();
-        material.dispose();
+        if (material) material.dispose();
         edges.dispose();
         line.material.dispose();
         if (container.contains(renderer.domElement)) {
             container.removeChild(renderer.domElement);
         }
     };
+
+    const setHover = (hover) => {
+        isHovered = hover;
+    };
+
+    return { cleanup, setHover };
 }

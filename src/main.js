@@ -160,51 +160,64 @@ const views = {
         </section>
     `,
     notwork: (t) => `
-        <section class="section fade-in">
-            <div class="container">
-                <div class="project-grid">
-                    ${t.notwork.items.map(renderProjectCard).join('')}
-                </div>
+        <section class="section fade-in" style="padding: 0;">
+            <div class="split-screen-container">
+                ${t.notwork.items.map((item, index) => `
+                    <a href="${item.link}" class="split-item">
+                        <div class="split-item-scene" id="scene-${index}"></div>
+                        <div class="split-item-content">
+                            <h2 class="split-item-title">${item.title}</h2>
+                        </div>
+                    </a>
+                `).join('')}
             </div>
         </section>
     `,
     about: (t) => `
         <section class="section fade-in">
             <div class="container">
-                <div class="about-grid-v2">
-                    <!-- Column 1: Text -->
-                    <div class="about-text-col">
-                        <h2 class="about-name">${t.hero.title}</h2>
-                        <h3 class="about-role">${t.hero.subtitle}</h3>
-                        <div class="about-bio">
-                            ${t.about.content}
+                <div class="about-split-layout">
+                    <!-- Left Column: Scene + Text -->
+                    <div class="about-left-col">
+                        <div class="about-scene-wrapper">
+                            <div id="about-scene-container"></div>
                         </div>
-                        <div class="about-footer-small">
-                            ${t.footer}
+                        <div class="about-text-content">
+                            <h2 class="about-name">${t.hero.title}</h2>
+                            <h3 class="about-role">${t.hero.subtitle}</h3>
+                            <div class="about-bio">
+                                ${t.about.content}
+                            </div>
+                            <div class="about-footer-small">
+                                ${t.footer}
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Column 2: Image -->
-                    <div class="about-image-col">
+                    <!-- Right Column: Image -->
+                    <div class="about-right-col">
+                         <!-- Use a valid image path. Using placeholder if specific one isn't known, 
+                              but previous context showed /profile.jpg usage possible. 
+                              I'll use a placeholder from the provided content or assumed /profile.jpg -->
                         <img src="/profile.jpg" alt="Profile" class="about-profile-img" />
-                    </div>
-
-                    <!-- Column 3: Scene -->
-                    <div class="about-scene-col">
-                        <div id="about-scene-container"></div>
                     </div>
                 </div>
             </div>
         </section>
-    `
+    `,
 };
 
 // Main Render
 const render = () => {
-    // Cleanup previous scene if exists
+    // Cleanup previous scene(s)
     if (cleanupScene) {
         cleanupScene();
         cleanupScene = null;
+    }
+    // Cleanup list scenes
+    if (window.cleanupScenes) {
+        window.cleanupScenes.forEach(cleanup => cleanup());
+        window.cleanupScenes = [];
     }
 
     const t = content[state.lang];
@@ -229,8 +242,46 @@ const render = () => {
     if (state.view === 'about') {
         const container = document.getElementById('about-scene-container');
         if (container) {
-            cleanupScene = initAboutScene(container);
+            const { cleanup } = initAboutScene(container, {
+                color1: 0x3b82f6,
+                color2: 0x1e1b4b,
+                enableFill: true // Explicitly enable fill for breathing
+            });
+            cleanupScene = cleanup;
         }
+    }
+
+    // Initialize 3D Scenes if in Not Work view
+    if (state.view === 'notwork') {
+        const scenes = [
+            { id: 'scene-0', color1: 0x3b82f6, color2: 0x1e1b4b }, // Blue
+            { id: 'scene-1', color1: 0x3b82f6, color2: 0x1e1b4b }  // Blue
+        ];
+
+        window.cleanupScenes = [];
+
+        scenes.forEach((config, index) => {
+            const container = document.getElementById(config.id);
+            if (container) {
+                const { cleanup, setHover } = initAboutScene(container, {
+                    color1: config.color1,
+                    color2: config.color2,
+                    interactionMode: 'hover'
+                });
+                window.cleanupScenes.push(cleanup);
+
+                // Attach interaction to the parent link
+                // The parent link is the .split-item
+                // We can find it by traversing up or querying.
+                // Since we are iterating scenes map to items map, we can assume structure.
+                // Better yet, just select by container parent.
+                const parentItem = container.closest('.split-item');
+                if (parentItem) {
+                    parentItem.addEventListener('mouseenter', () => setHover(true));
+                    parentItem.addEventListener('mouseleave', () => setHover(false));
+                }
+            }
+        });
     }
 
     // Attach Events
