@@ -17,7 +17,7 @@ let cleanupScene = null;
 const renderHeader = (t) => `
     <header class="header">
         <div class="container header-content">
-            <a href="#" class="logo" data-link="work">Chang Hyun Park</a>
+            <a href="#" class="logo" data-link="work">Hyun Woo Kim</a>
             <div class="header-right">
                 <nav class="nav">
                     <ul class="nav-list">
@@ -194,13 +194,7 @@ const views = {
                         </div>
                     </div>
 
-                    <!-- Right Column: Image -->
-                    <div class="about-right-col">
-                         <!-- Use a valid image path. Using placeholder if specific one isn't known, 
-                              but previous context showed /profile.jpg usage possible. 
-                              I'll use a placeholder from the provided content or assumed /profile.jpg -->
-                        <img src="/profile.jpg" alt="Profile" class="about-profile-img" />
-                    </div>
+
                 </div>
             </div>
         </section>
